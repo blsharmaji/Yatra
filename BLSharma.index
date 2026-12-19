@@ -1,0 +1,3596 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>तीर्थ यात्रा दैनिक लेख एवं संग्रह</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Noto+Sans+Devanagari:wght@400;600;700;800;900&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           आधार एवं मोबाइल स्थिरता (शून्य क्षैतिज स्क्रॉल)
+           ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            touch-action: pan-y;
+            font-family: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Mangal', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(180deg, #fff8ee 0%, #ffedd5 100%);
+            color: #2c1810;
+            -webkit-tap-highlight-color: transparent;
+            line-height: 1.45;
+        }
+        body {
+            min-height: 100vh;
+            padding-bottom: 56px;
+        }
+        input, textarea, select, button {
+            font-family: inherit;
+        }
+        /* मोबाइल Chrome में ऑटो-ज़ूम रोकने हेतु 16px इनपुट */
+        input[type="text"], input[type="date"], textarea, select {
+            font-size: 16px;
+            width: 100%;
+            max-width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1.5px solid #e6b87d;
+            background: #ffffff;
+            color: #23120a;
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        input[type="text"]:focus, input[type="date"]:focus, textarea:focus, select:focus {
+            border-color: #c84b00;
+            box-shadow: 0 0 0 3px rgba(200, 75, 0, 0.16);
+        }
+        textarea {
+            resize: vertical;
+        }
+        input[type="range"] {
+            width: 100%;
+            height: 28px;
+            accent-color: #c84b00;
+            cursor: pointer;
+        }
+        .hidden {
+            display: none !important;
+        }
+
+        /* नेटिव फ़ाइल इनपुट (एंड्रॉइड क्रोम / वेबव्यू बुलेटप्रूफ़) */
+        .sr-file-input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0.001;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .file-btn-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #ffffff;
+            background: linear-gradient(135deg, #c84b00 0%, #8e1b1b 100%);
+            box-shadow: 0 3px 8px rgba(142, 27, 27, 0.22);
+            cursor: pointer;
+            text-align: center;
+            user-select: none;
+        }
+        .file-btn-label:active {
+            transform: scale(0.98);
+        }
+        .file-btn-label.green {
+            background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+        }
+
+        /* शीर्ष हेडर एवं टैब्स */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            width: 100%;
+            background: linear-gradient(135deg, #8e1b1b 0%, #c84b00 60%, #d97706 100%);
+            box-shadow: 0 4px 14px rgba(120, 25, 10, 0.28);
+        }
+        .header-inner {
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 10px 10px 8px;
+            text-align: center;
+            color: #ffffff;
+        }
+        .header-title {
+            margin: 0;
+            font-family: 'Yatra One', 'Tiro Devanagari Hindi', 'Noto Sans Devanagari', serif;
+            font-size: 20px;
+            letter-spacing: 0.3px;
+            line-height: 1.2;
+        }
+        .header-sub {
+            margin: 3px 0 0;
+            font-size: 11px;
+            font-weight: 700;
+            color: #fef3c7;
+        }
+        .tab-nav {
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 0 8px 9px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+        .tab-btn {
+            border: none;
+            border-radius: 11px;
+            padding: 9px 4px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            transition: background 0.15s, color 0.15s;
+        }
+        .tab-btn.active {
+            background: #ffffff;
+            color: #8e1b1b;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        /* मुख्य कंटेनर व कार्ड */
+        .app-main {
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 12px 10px 16px;
+        }
+        .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.97);
+            border: 1.5px solid #f0cba0;
+            border-radius: 16px;
+            padding: 13px;
+            box-shadow: 0 4px 12px rgba(142, 27, 27, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .card-title {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 800;
+            color: #8e1b1b;
+        }
+        .status-pill {
+            font-size: 11px;
+            font-weight: 800;
+            color: #6b7280;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #f3f4f6;
+        }
+        .status-pill.ok {
+            color: #065f46;
+            background: #d1fae5;
+        }
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            color: #8e1b1b;
+            margin-bottom: 4px;
+        }
+        .hint-text {
+            margin: 0;
+            font-size: 11px;
+            font-weight: 600;
+            color: #5c4033;
+        }
+
+        /* ग्रिड व बटन */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: 11px 12px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            text-align: center;
+            transition: transform 0.1s;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .btn-full {
+            width: 100%;
+        }
+        .btn-primary {
+            color: #ffffff;
+            background: linear-gradient(135deg, #c84b00 0%, #8e1b1b 100%);
+            box-shadow: 0 3px 10px rgba(142, 27, 27, 0.24);
+        }
+        .btn-green {
+            color: #ffffff;
+            background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+            box-shadow: 0 3px 10px rgba(6, 95, 70, 0.24);
+        }
+        .btn-blue {
+            color: #ffffff;
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.24);
+        }
+        .btn-ai {
+            color: #ffffff;
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            padding: 7px 11px;
+            font-size: 12px;
+        }
+        .btn-soft {
+            color: #8e1b1b;
+            background: #fef3c7;
+            border: 1.5px solid #f59e0b;
+        }
+        .btn-muted {
+            color: #374151;
+            background: #f3f4f6;
+            border: 1.5px solid #d1d5db;
+        }
+        .btn-danger-soft {
+            color: #b91c1c;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 6px 8px;
+            font-size: 12px;
+        }
+        .btn-mini {
+            padding: 6px 8px;
+            font-size: 11px;
+            border-radius: 9px;
+        }
+
+        /* बैनर व फ़ोटो प्रीव्यू */
+        .banner-preview-box {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1.5px solid #d97706;
+            background: #fff7ed;
+        }
+        .banner-preview-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* मार्ग पंक्तियाँ */
+        .route-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .route-num {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #c84b00;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icon-btn {
+            flex-shrink: 0;
+            width: 32px;
+            height: 36px;
+            border-radius: 9px;
+            border: 1px solid #e5c39c;
+            background: #fff7ed;
+            color: #8e1b1b;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icon-btn.del {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #b91c1c;
+        }
+
+        /* मंदिर कार्ड */
+        .place-card {
+            border-radius: 14px;
+            padding: 11px;
+            background: #fff8ee;
+            border: 1.5px solid #f0c286;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* पासपोर्ट प्रीव्यू */
+        .passport-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .passport-box {
+            flex-shrink: 0;
+            width: 105px;
+            height: 135px;
+            border-radius: 12px;
+            border: 2.5px solid #b45309;
+            background: #ffffff;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+        .passport-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transform-origin: center center;
+        }
+        .passport-placeholder {
+            font-size: 11px;
+            font-weight: 800;
+            color: #9ca3af;
+            text-align: center;
+            padding: 6px;
+        }
+
+        /* राजसी संपर्क कार्ड लघु पूर्वावलोकन */
+        .royal-mini {
+            border-radius: 15px;
+            border: 2.5px solid #c88a1e;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(142, 27, 27, 0.14);
+        }
+        .royal-mini-ribbon {
+            text-align: center;
+            padding: 9px 8px 8px;
+            border-bottom: 2px solid #facc15;
+        }
+        .royal-mini-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff3b0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+            line-height: 1.25;
+        }
+        .royal-mini-body {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            align-items: center;
+            text-align: center;
+        }
+        .royal-mini-addr {
+            display: inline-block;
+            background: #ffffff;
+            border: 1px solid #d97706;
+            border-radius: 999px;
+            padding: 3px 12px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #4a1515;
+        }
+        .royal-mini-contact {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #e5b84b;
+            border-radius: 10px;
+            padding: 6px 8px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+        .royal-badge {
+            padding: 2px 7px;
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+        }
+        .royal-phone {
+            padding: 2px 8px;
+            border-radius: 999px;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+        }
+        .royal-mini-srv {
+            width: 100%;
+            border-radius: 10px;
+            padding: 6px 8px;
+            border: 1px solid #d97706;
+            background: rgba(142, 27, 27, 0.08);
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #2c1810;
+        }
+
+        /* थीम व मोड विकल्प बटन */
+        .choice-btn {
+            border-radius: 12px;
+            padding: 9px 10px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            border: 1.5px solid #e5e7eb;
+            background: #ffffff;
+            color: #374151;
+            text-align: left;
+            width: 100%;
+        }
+        .choice-btn.active {
+            border: 2px solid #c84b00;
+            background: #fff7ed;
+            color: #8e1b1b;
+            box-shadow: 0 2px 6px rgba(200, 75, 0, 0.14);
+        }
+        .choice-sub {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+        .check-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 10px;
+            border-radius: 12px;
+            background: #fff7ed;
+            border: 1.5px solid #f0cba0;
+            font-size: 12px;
+            font-weight: 800;
+            color: #8e1b1b;
+            cursor: pointer;
+        }
+        .check-pill input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #c84b00;
+            margin: 0;
+        }
+
+        /* पोस्टर पूर्वावलोकन एवं निदान पट्टी */
+        #poster-preview-canvas {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+            background: #fff8ee;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            padding: 8px 10px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #5c2606;
+        }
+        .info-banner {
+            border-radius: 12px;
+            padding: 9px 11px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .info-banner.ok {
+            background: #ecfdf5;
+            border: 1.5px solid #34d399;
+            color: #065f46;
+        }
+        .info-banner.warn {
+            background: #fffbeb;
+            border: 1.5px solid #fbbf24;
+            color: #92400e;
+        }
+        .info-banner.err {
+            background: #fef2f2;
+            border: 1.5px solid #f87171;
+            color: #991b1b;
+        }
+
+        /* संग्रह कार्ड */
+        .archive-item {
+            border-radius: 13px;
+            padding: 10px;
+            background: #fff7ed;
+            border: 1.5px solid #f0c286;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* मोडल व टोस्ट */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(0, 0, 0, 0.94);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+        }
+        .modal-bar {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .modal-img-wrap {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+            padding: 8px 0;
+        }
+        .modal-img-wrap img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+        .toast {
+            position: fixed;
+            bottom: 46px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 70;
+            max-width: 92vw;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: #2c1810;
+            color: #ffffff;
+            font-size: 12.5px;
+            font-weight: 800;
+            text-align: center;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+        }
+        .toast.err {
+            background: #991b1b;
+        }
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 25;
+            background: #2c1810;
+            color: #fde68a;
+            font-size: 11px;
+            font-weight: 800;
+            text-align: center;
+            padding: 7px 10px;
+            border-top: 1px solid rgba(217, 119, 6, 0.6);
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- शीर्ष हेडर एवं ३ मुख्य टैब -->
+    <header class="app-header">
+        <div class="header-inner">
+            <h1 class="header-title">🙏 तीर्थ यात्रा दैनिक लेख एवं संग्रह 🙏</h1>
+            <p class="header-sub">शुद्ध हिंदी दैनिक पोस्टर • मोबाइल स्क्रीन फ़िट • स्थायी संग्रह</p>
+        </div>
+        <nav class="tab-nav" role="tablist">
+            <button type="button" id="tab-btn-form" class="tab-btn active" data-tab="form">📝 लेख भरें</button>
+            <button type="button" id="tab-btn-poster" class="tab-btn" data-tab="poster">🖼️ पोस्टर देखें व सहेजें</button>
+            <button type="button" id="tab-btn-archive" class="tab-btn" data-tab="archive">📚 संग्रह (<span id="archive-count">०</span>)</button>
+        </nav>
+    </header>
+
+    <main class="app-main">
+
+        <!-- =========================================================
+             टैब १: लेख भरें
+             ========================================================= -->
+        <section id="tab-panel-form" class="stack">
+
+            <!-- १. शीर्ष बैनर -->
+            <div class="card">
+                <div class="card-head">
+                    <h2 class="card-title">१. शीर्ष बैनर (सबसे ऊपर)</h2>
+                    <span id="status-top-banner" class="status-pill">वैकल्पिक</span>
+                </div>
+                <div id="preview-wrap-top-banner" class="banner-preview-box hidden">
+                    <img id="preview-img-top-banner" src="" alt="शीर्ष बैनर">
+                </div>
+                <div class="grid-2">
+                    <label for="input-top-banner" class="file-btn-label">📤 शीर्ष बैनर चुनें / बदलें</label>
+                    <input type="file" id="input-top-banner" class="sr-file-input" accept="image/*">
+                    <button type="button" id="btn-remove-top-banner" class="btn btn-muted">🗑️ हटाएँ</button>
+                </div>
+            </div>
+
+            <!-- २. शीर्षक, मंगल मंत्र एवं यात्रा दिनांक -->
+            <div class="card">
+                <div>
+                    <label for="input-title" class="field-label">२. मुख्य शीर्षक (संपादन योग्य)</label>
+                    <input type="text" id="input-title" value="तीन धाम 11 ज्योतिर्लिंग तीर्थ यात्रा 2026-27">
+                </div>
+                <div>
+                    <label for="input-mantra" class="field-label">मंगल मंत्र (संपादन योग्य)</label>
+                    <input type="text" id="input-mantra" value="🙏ॐ गं गणपतये नमः🙏" style="text-align:center; color:#8e1b1b; background:#fff7ed;">
+                </div>
+                <div>
+                    <label for="input-date" class="field-label">३. यात्रा दिनांक (आज की दिनांक स्वतः भरी हुई)</label>
+                    <input type="date" id="input-date">
+                </div>
+            </div>
+
+            <!-- ४. यात्रा मार्ग -->
+            <div class="card">
+                <div class="card-head">
+                    <h2 class="card-title">४. यात्रा मार्ग — क्रमबद्ध शहर/स्थान</h2>
+                    <button type="button" id="btn-add-stop" class="btn btn-primary btn-mini">+ नया स्थान जोड़ें</button>
+                </div>
+                <p class="hint-text">एक दिन में जितने भी शहरों से यात्रा हुई हो (१, २, ४ या अधिक), उन्हें क्रम से लिखें।</p>
+                <div id="route-stops-container" class="stack" style="gap:8px;"></div>
+            </div>
+
+            <!-- ५. परिचय / संदेश -->
+            <div class="card">
+                <div>
+                    <label for="input-caption" class="field-label">५. परिचय / संदेश (संपादन योग्य)</label>
+                    <textarea id="input-caption" rows="3"></textarea>
+                </div>
+            </div>
+
+            <!-- ६. दर्शन किए गए मंदिर एवं प्रमुख स्थल -->
+            <div class="card">
+                <div class="card-head">
+                    <h2 class="card-title">६. दर्शन किए गए मंदिर एवं प्रमुख स्थल</h2>
+                    <button type="button" id="btn-auto-fill-all" class="btn btn-ai">✨ सभी स्थलों की जानकारी भरें</button>
+                </div>
+                <div id="ai-status-box" class="info-banner warn hidden"></div>
+                <div id="places-container" class="stack" style="gap:10px;"></div>
+                <button type="button" id="btn-add-place" class="btn btn-soft btn-full">+ नया मंदिर / स्थल जोड़ें</button>
+            </div>
+
+            <!-- ७. मुख्य चित्र (बाएँ पासपोर्ट ७:९) एवं दायाँ राजसी संपर्क कार्ड -->
+            <div class="card">
+                <div class="card-head">
+                    <h2 class="card-title">७. मुख्य चित्र (बाएँ) एवं संपर्क कार्ड (दाएँ)</h2>
+                    <span id="status-main-photo" class="status-pill">वैकल्पिक</span>
+                </div>
+
+                <!-- बायाँ पासपोर्ट चित्र -->
+                <div class="place-card">
+                    <div class="passport-row">
+                        <div class="passport-box">
+                            <img id="preview-img-main-photo" src="" alt="मुख्य पासपोर्ट चित्र" class="hidden">
+                            <div id="placeholder-main-photo" class="passport-placeholder">पासपोर्ट चित्र<br>(७:९)</div>
+                        </div>
+                        <div class="stack" style="flex:1; gap:7px; min-width:0;">
+                            <label for="input-main-photo" class="file-btn-label">📸 चित्र चुनें / बदलें</label>
+                            <input type="file" id="input-main-photo" class="sr-file-input" accept="image/*">
+                            <button type="button" id="btn-remove-main-photo" class="btn btn-muted btn-mini">🗑️ चित्र हटाएँ</button>
+                            <p class="hint-text">स्वतः पासपोर्ट साइज (७:९ — २४५×३१५ px) में बाईं ओर फ़िट होगा।</p>
+                        </div>
+                    </div>
+
+                    <!-- ज़ूम व पैन स्लाइडर -->
+                    <div id="photo-controls-wrap" class="stack hidden" style="gap:6px; border-top:1px solid #f0cba0; padding-top:8px;">
+                        <div>
+                            <div class="card-head">
+                                <span class="field-label" style="margin:0;">ज़ूम (आकार)</span>
+                                <span id="label-photo-zoom" class="hint-text">१००%</span>
+                            </div>
+                            <input type="range" id="range-photo-zoom" min="100" max="250" value="100">
+                        </div>
+                        <div class="grid-2">
+                            <div>
+                                <div class="card-head">
+                                    <span class="field-label" style="margin:0;">बाएँ ↔ दाएँ</span>
+                                    <span id="label-photo-x" class="hint-text">०</span>
+                                </div>
+                                <input type="range" id="range-photo-x" min="-100" max="100" value="0">
+                            </div>
+                            <div>
+                                <div class="card-head">
+                                    <span class="field-label" style="margin:0;">ऊपर ↕ नीचे</span>
+                                    <span id="label-photo-y" class="hint-text">०</span>
+                                </div>
+                                <input type="range" id="range-photo-y" min="-100" max="100" value="0">
+                            </div>
+                        </div>
+                        <button type="button" id="btn-reset-photo-adjust" class="btn btn-muted btn-mini">↺ समायोजन रीसेट करें</button>
+                    </div>
+
+                    <div>
+                        <label for="input-author-name" class="field-label">फ़ोटो के नीचे नाम / परिचय (वैकल्पिक — खाली छोड़ने पर कोई बॉक्स नहीं बनेगा)</label>
+                        <input type="text" id="input-author-name" placeholder="जैसे: देवीलाल पंचोली, मंदसौर">
+                    </div>
+                </div>
+
+                <!-- दायाँ राजसी रंगीन संपर्क कार्ड -->
+                <div class="place-card" style="background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%); border-color:#d97706;">
+                    <div class="card-head">
+                        <h3 class="card-title" style="font-size:13px;">👑 दायाँ संपर्क एवं ट्रेवेल्स कार्ड</h3>
+                        <button type="button" id="btn-reset-contact" class="btn btn-soft btn-mini">↺ डिफ़ॉल्ट विवरण भरें</button>
+                    </div>
+
+                    <label class="check-pill">
+                        <input type="checkbox" id="chk-show-contact" checked>
+                        <span>दायाँ संपर्क कार्ड पोस्टर में दिखाएँ</span>
+                    </label>
+
+                    <!-- लाइव लघु रंगीन पूर्वावलोकन -->
+                    <div id="mini-contact-preview" class="royal-mini" style="background: linear-gradient(160deg, #fffaf0 0%, #ffe6b3 100%);">
+                        <div id="mini-card-ribbon" class="royal-mini-ribbon" style="background: linear-gradient(135deg, #8e1b1b 0%, #c84b00 50%, #8e1b1b 100%);">
+                            <p id="mini-card-title" class="royal-mini-title">✦ कृष्णा टूर एण्ड ट्रेवेल्स ✦</p>
+                        </div>
+                        <div class="royal-mini-body">
+                            <span id="mini-card-addr" class="royal-mini-addr">📍 धमनार, जिला-मंदसौर (म.प्र.)</span>
+                            <div id="mini-card-c1" class="royal-mini-contact">
+                                <span><span id="mini-c1-role" class="royal-badge" style="background:#8e1b1b;">व्यवस्थापक</span> <span id="mini-c1-name">देवीलाल पंचोली धमनार</span></span>
+                                <span id="mini-c1-phone" class="royal-phone" style="background:#b45309;">☎ 9399481329</span>
+                            </div>
+                            <div id="mini-card-c2" class="royal-mini-contact">
+                                <span><span id="mini-c2-role" class="royal-badge" style="background:#8e1b1b;">सम्पर्क</span> <span id="mini-c2-name">भोला पंचोली धमनार</span></span>
+                                <span id="mini-c2-phone" class="royal-phone" style="background:#b45309;">☎ 7000026673</span>
+                            </div>
+                            <div id="mini-card-srv" class="royal-mini-srv">
+                                <div style="color:#8e1b1b; font-weight:800;">✦ प्रमुख सेवाएँ ✦</div>
+                                <div id="mini-srv-text">विवाह, पिकनिक, सामाजिक टूर, स्कूल पैकेज, शुभ कार्य हेतु बस उपलब्ध है।</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="contact-title-font" class="field-label">शीर्षक फ़ॉन्ट शैली</label>
+                        <select id="contact-title-font">
+                            <option value="Yatra One">यात्रा वन (डिफ़ॉल्ट)</option>
+                            <option value="Rozha One">रोझा वन</option>
+                            <option value="Kalam">कलम</option>
+                            <option value="Tiro Devanagari Hindi">तीरो देवनागरी</option>
+                        </select>
+                    </div>
+
+                    <input type="text" id="contact-org" placeholder="संस्था / शीर्षक">
+                    <input type="text" id="contact-address" placeholder="पता">
+
+                    <div class="grid-3">
+                        <input type="text" id="contact-c1-role" placeholder="पद १">
+                        <input type="text" id="contact-c1-name" placeholder="नाम १">
+                        <input type="text" id="contact-c1-phone" placeholder="मोबाइल १">
+                    </div>
+                    <div class="grid-3">
+                        <input type="text" id="contact-c2-role" placeholder="पद २">
+                        <input type="text" id="contact-c2-name" placeholder="नाम २">
+                        <input type="text" id="contact-c2-phone" placeholder="मोबाइल २">
+                    </div>
+                    <textarea id="contact-services" rows="2" placeholder="सेवाएँ विवरण"></textarea>
+                </div>
+            </div>
+
+            <!-- ८. अंतिम बैनर -->
+            <div class="card">
+                <div class="card-head">
+                    <h2 class="card-title">८. अंतिम बैनर (सबसे नीचे)</h2>
+                    <span id="status-bottom-banner" class="status-pill">वैकल्पिक</span>
+                </div>
+                <div id="preview-wrap-bottom-banner" class="banner-preview-box hidden">
+                    <img id="preview-img-bottom-banner" src="" alt="अंतिम बैनर">
+                </div>
+                <div class="grid-2">
+                    <label for="input-bottom-banner" class="file-btn-label">📤 अंतिम बैनर चुनें / बदलें</label>
+                    <input type="file" id="input-bottom-banner" class="sr-file-input" accept="image/*">
+                    <button type="button" id="btn-remove-bottom-banner" class="btn btn-muted">🗑️ हटाएँ</button>
+                </div>
+            </div>
+
+            <!-- फ़ॉर्म के मुख्य क्रिया बटन -->
+            <div class="stack" style="gap:8px; padding-top:4px;">
+                <button type="button" id="btn-save-post" class="btn btn-green btn-full">💾 आज की पोस्ट सहेजें</button>
+                <div class="grid-2">
+                    <button type="button" id="btn-goto-poster" class="btn btn-primary">🖼️ पोस्टर देखें व डाउनलोड करें</button>
+                    <button type="button" id="btn-new-day" class="btn btn-soft">📄 नया दिन प्रारंभ करें</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             टैब २: पोस्टर देखें व सहेजें
+             ========================================================= -->
+        <section id="tab-panel-poster" class="stack hidden">
+
+            <!-- रंग थीम, अक्षर आकार एवं प्रारूप नियंत्रण -->
+            <div class="card">
+                <h2 class="card-title">🎨 आध्यात्मिक रंग थीम चुनें</h2>
+                <div class="grid-2">
+                    <button type="button" class="choice-btn theme-btn active" data-theme="saffron">भगवा एवं स्वर्ण</button>
+                    <button type="button" class="choice-btn theme-btn" data-theme="kumkum">कुमकुम एवं चंदन</button>
+                    <button type="button" class="choice-btn theme-btn" data-theme="ganga">गंगा नील एवं पीतांबर</button>
+                    <button type="button" class="choice-btn theme-btn" data-theme="tulsi">तुलसी हरित एवं केसर</button>
+                </div>
+
+                <div style="border-top:1px solid #f0cba0; padding-top:10px;" class="stack">
+                    <h3 class="card-title" style="font-size:13px;">🔤 अक्षर आकार एवं स्पष्टता</h3>
+                    <div class="grid-3">
+                        <button type="button" class="choice-btn font-size-btn" data-fontsize="normal" style="text-align:center;">सामान्य</button>
+                        <button type="button" class="choice-btn font-size-btn active" data-fontsize="large" style="text-align:center;">बड़ा</button>
+                        <button type="button" class="choice-btn font-size-btn" data-fontsize="xlarge" style="text-align:center;">अति बड़ा</button>
+                    </div>
+                    <div class="grid-2">
+                        <label class="check-pill">
+                            <input type="checkbox" id="chk-bold-text" checked>
+                            <span>गहरे व मोटे अक्षर (बोल्ड)</span>
+                        </label>
+                        <label class="check-pill">
+                            <input type="checkbox" id="chk-hd-png" checked>
+                            <span>एचडी गुणवत्ता (२x)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div style="border-top:1px solid #f0cba0; padding-top:10px;" class="stack">
+                    <h3 class="card-title" style="font-size:13px;">📐 पीएनजी प्रारूप चुनें</h3>
+                    <button type="button" class="choice-btn layout-btn active" data-layout="mobile_fit">
+                        📱 मोबाइल स्क्रीन फ़िट (९:१६) — डिफ़ॉल्ट
+                        <span class="choice-sub">१०८० × १९२० — फ़ोन स्क्रीन व WhatsApp पर पूरी तरह फ़िट।</span>
+                    </button>
+                    <button type="button" class="choice-btn layout-btn" data-layout="portrait_4_5">
+                        🖼️ ४:५ पोर्ट्रेट
+                        <span class="choice-sub">१०८० × १३५० — कॉम्पैक्ट आकर्षक कार्ड।</span>
+                    </button>
+                    <button type="button" class="choice-btn layout-btn" data-layout="side_by_side">
+                        📖 जुड़वाँ पृष्ठ साथ-साथ (१ पीएनजी)
+                        <span class="choice-sub">१८६० px चौड़ा — पृष्ठ १ व पृष्ठ २ एक साथ सुनहरी रेखा सहित।</span>
+                    </button>
+                    <button type="button" class="choice-btn layout-btn" data-layout="auto_single">
+                        📜 एकल लंबा पोस्टर (१ पीएनजी)
+                        <span class="choice-sub">१०८० px चौड़ा — पूरा लेख एक निरंतर फ़ाइल में।</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- पोस्टर लाइव पूर्वावलोकन -->
+            <div class="card">
+                <div class="card-head">
+                    <h2 class="card-title">🖼️ पोस्टर पूर्वावलोकन</h2>
+                    <button type="button" id="btn-refresh-poster" class="btn btn-soft btn-mini">🔄 पुनः बनाएँ</button>
+                </div>
+                <canvas id="poster-preview-canvas"></canvas>
+                <div class="meta-grid">
+                    <div>प्रारूप: <span id="meta-format">मोबाइल स्क्रीन फ़िट (९:१६)</span></div>
+                    <div>आकार: <span id="meta-dims">—</span></div>
+                    <div>पृष्ठ: <span id="meta-pages">१</span></div>
+                    <div>फ़ाइल आकार: <span id="meta-size">—</span></div>
+                </div>
+                <div id="long-hint-box" class="info-banner warn hidden">
+                    💡 आज का लेख लंबा है। बड़े और स्पष्ट अक्षरों के लिए नीचे <strong>“📖 जुड़वाँ पृष्ठ साथ-साथ डाउनलोड करें”</strong> या <strong>“📄 एकल पीडीएफ डाउनलोड करें”</strong> उपयोग करें।
+                </div>
+            </div>
+
+            <!-- डाउनलोड स्थिति -->
+            <div id="download-status-box" class="info-banner ok hidden"></div>
+
+            <!-- सभी सीधे डाउनलोड बटन -->
+            <div class="stack" style="gap:9px;">
+                <button type="button" id="btn-download-png" class="btn btn-primary btn-full">⬇️ पीएनजी फ़ाइल डाउनलोड करें (गैलरी में सहेजें)</button>
+                <button type="button" id="btn-download-judwa" class="btn btn-green btn-full">📖 जुड़वाँ पृष्ठ साथ-साथ डाउनलोड करें (१ पीएनजी)</button>
+                <button type="button" id="btn-download-split" class="btn btn-soft btn-full">📑 अलग-अलग पृष्ठ डाउनलोड करें</button>
+                <button type="button" id="btn-download-pdf" class="btn btn-blue btn-full">📄 एकल पीडीएफ डाउनलोड करें</button>
+                <button type="button" id="btn-open-fullscreen" class="btn btn-muted btn-full">🔍 बड़ा चित्र देखें (दबाकर सहेजें)</button>
+                <button type="button" id="btn-poster-save-day" class="btn btn-green btn-full">💾 आज की पोस्ट संग्रह में सहेजें</button>
+            </div>
+
+            <!-- अलग-अलग पृष्ठ लिंक कार्ड -->
+            <div id="split-pages-card" class="card hidden" style="background:#fffbeb; border-color:#f59e0b;">
+                <div class="card-head">
+                    <h3 class="card-title">📑 अलग-अलग पृष्ठ डाउनलोड लिंक</h3>
+                    <button type="button" id="btn-close-split-card" class="icon-btn">✕</button>
+                </div>
+                <div id="split-pages-links" class="stack" style="gap:7px;"></div>
+            </div>
+
+            <!-- हरा एक-टैप सीधा डाउनलोड फ़ॉलबैक कार्ड -->
+            <div id="direct-download-card" class="card hidden" style="background:#ecfdf5; border:2px solid #10b981;">
+                <div class="card-head">
+                    <h3 id="direct-card-title" class="card-title" style="color:#065f46;">✅ फ़ाइल तैयार है — एक टैप में डाउनलोड करें</h3>
+                    <button type="button" id="btn-close-direct-card" class="icon-btn">✕</button>
+                </div>
+                <p id="direct-card-desc" class="hint-text" style="color:#065f46;">यदि डाउनलोड स्वतः शुरू न हो, तो नीचे हरा बटन दबाएँ।</p>
+                <a id="direct-download-anchor" href="#" download="" class="btn btn-green btn-full">⬇️ सीधे डाउनलोड करें</a>
+                <a id="direct-pdf-open-tab" href="#" target="_blank" rel="noopener" class="btn btn-muted btn-full hidden">🔗 पीडीएफ नए टैब में खोलें</a>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             टैब ३: संग्रह एवं बैकअप
+             ========================================================= -->
+        <section id="tab-panel-archive" class="stack hidden">
+
+            <!-- JSON बैकअप व पुनर्स्थापना -->
+            <div class="card">
+                <h2 class="card-title">💾 संपूर्ण डेटा बैकअप एवं पुनर्स्थापना</h2>
+                <div class="grid-2">
+                    <button type="button" id="btn-export-backup" class="btn btn-blue">💾 संपूर्ण बैकअप डाउनलोड करें</button>
+                    <label for="input-import-backup" class="file-btn-label green">📂 बैकअप फ़ाइल वापस लाएँ</label>
+                    <input type="file" id="input-import-backup" class="sr-file-input" accept=".json,application/json">
+                </div>
+                <p id="storage-tier-label" class="hint-text" style="text-align:center;">सक्रिय संग्रह माध्यम: जाँच जारी...</p>
+            </div>
+
+            <!-- सहेजे गए दैनिक लेख -->
+            <div class="card">
+                <h2 class="card-title">📚 सहेजे गए दैनिक लेख</h2>
+                <div id="archive-list-container" class="stack" style="gap:9px;"></div>
+            </div>
+
+            <!-- Chrome उपयोग एवं बैकअप मार्गदर्शिका -->
+            <div class="card" style="background:#eff6ff; border-color:#93c5fd;">
+                <h3 class="card-title" style="color:#1e3a8a;">ℹ️ Google Chrome में उपयोग एवं बैकअप सहायता</h3>
+                <ul style="margin:0; padding-left:18px; font-size:12px; font-weight:600; color:#1e3a8a; display:flex; flex-direction:column; gap:6px;">
+                    <li>डाउनलोड की गई <strong>yatra_diary.html</strong> फ़ाइल को फ़ोन के <strong>फ़ाइल मैनेजर</strong> में दबाकर रखें → <strong>“इसके साथ खोलें (Open with)”</strong> → <strong>Google Chrome</strong> चुनें।</li>
+                    <li>रोज़ की यात्रा पोस्ट को हमेशा <strong>PNG चित्र</strong> या <strong>PDF</strong> के रूप में ही आगे भेजें, वह हर फ़ोन में तुरंत सुंदर पोस्टर के रूप में खुलेगी।</li>
+                    <li>समय-समय पर <strong>“💾 संपूर्ण बैकअप डाउनलोड करें”</strong> दबाकर अपनी सभी पुरानी यात्राओं की सुरक्षित प्रति रखें ताकि ऐप अपडेट करने पर भी पुराना डेटा सुरक्षित रहे।</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- मोडल: बड़ा चित्र देखें -->
+    <div id="fullscreen-modal" class="modal-overlay hidden">
+        <div class="modal-bar">
+            <div class="card-head">
+                <span style="font-size:11px; font-weight:700; color:#fde68a;">👇 चित्र पर २ सेकंड दबाकर रखें → 'इमेज डाउनलोड करें' चुनें।</span>
+                <button type="button" id="btn-close-fullscreen" class="btn btn-muted btn-mini">✕ बंद करें</button>
+            </div>
+            <div class="grid-2">
+                <button type="button" id="btn-modal-mobile" class="btn btn-primary btn-mini">📱 मोबाइल स्क्रीन फ़िट</button>
+                <button type="button" id="btn-modal-judwa" class="btn btn-muted btn-mini">📖 जुड़वाँ पृष्ठ साथ-साथ</button>
+            </div>
+        </div>
+        <div class="modal-img-wrap">
+            <img id="fullscreen-img" src="" alt="पूर्ण आकार पीएनजी चित्र">
+        </div>
+        <div class="modal-bar">
+            <a id="fullscreen-download-link" href="#" download="" class="btn btn-green btn-full">⬇️ पीएनजी फ़ाइल डाउनलोड करें (गैलरी में सहेजें)</a>
+        </div>
+    </div>
+
+    <!-- टोस्ट सूचना -->
+    <div id="toast-box" class="toast hidden"></div>
+
+    <!-- नीचे स्थिर सिस्टम स्थिति पट्टी -->
+    <footer class="bottom-bar">
+        <span id="bottom-system-status">सिस्टम स्थिति: सक्रिय • सभी बटन और अपलोड तैयार</span>
+    </footer>
+
+    <script>
+    (function () {
+        "use strict";
+
+        /* =========================================================
+           १. डिफ़ॉल्ट मान, थीम एवं ऑफ़लाइन तीर्थ शब्दकोश
+           ========================================================= */
+        const DEFAULTS = {
+            title: "तीन धाम 11 ज्योतिर्लिंग तीर्थ यात्रा 2026-27",
+            mantra: "🙏ॐ गं गणपतये नमः🙏",
+            caption: "ईश्वर की अनुकंपा से आज दिन की यात्रा निर्विघ्नम पूरी हुई, विवरण निम्नलिखित है। कृपया पढ़े और धार्मिक स्थलों की जानकारी प्राप्त करे और दूसरों तक भी पहुंचाएं",
+            contact: {
+                show: true,
+                titleFont: "Yatra One",
+                org: "कृष्णा टूर एण्ड ट्रेवेल्स",
+                address: "धमनार, जिला-मंदसौर (म.प्र.)",
+                c1Role: "व्यवस्थापक",
+                c1Name: "देवीलाल पंचोली धमनार",
+                c1Phone: "9399481329",
+                c2Role: "सम्पर्क",
+                c2Name: "भोला पंचोली धमनार",
+                c2Phone: "7000026673",
+                services: "विवाह, पिकनिक, सामाजिक टूर, स्कूल पैकेज, शुभ कार्य हेतु बस उपलब्ध है।"
+            }
+        };
+
+        const THEMES = {
+            saffron: {
+                name: "भगवा एवं स्वर्ण",
+                bgStart: "#fff8ed", bgEnd: "#fde6c4",
+                outerBorder: "#8e1b1b", gold: "#c88a1e",
+                heroStart: "#8e1b1b", heroEnd: "#d95f02",
+                cardBg: "#ffffff", cardBorder: "#d97706",
+                heading: "#7c1919", text: "#1f120b",
+                badgeBg: "#9a3412", contactStart: "#fff4df",
+                contactEnd: "#ffe4b5", contactAccent: "#9a1b1b"
+            },
+            kumkum: {
+                name: "कुमकुम एवं चंदन",
+                bgStart: "#fff5f5", bgEnd: "#f8d7da",
+                outerBorder: "#7a0c2e", gold: "#b8860b",
+                heroStart: "#7a0c2e", heroEnd: "#be123c",
+                cardBg: "#ffffff", cardBorder: "#be123c",
+                heading: "#700b27", text: "#231015",
+                badgeBg: "#9f1239", contactStart: "#fff1f2",
+                contactEnd: "#ffe4e6", contactAccent: "#881337"
+            },
+            ganga: {
+                name: "गंगा नील एवं पीतांबर",
+                bgStart: "#f0f7ff", bgEnd: "#dbeafe",
+                outerBorder: "#1e3a8a", gold: "#ca8a04",
+                heroStart: "#172554", heroEnd: "#1d4ed8",
+                cardBg: "#ffffff", cardBorder: "#2563eb",
+                heading: "#1e3a8a", text: "#0f172a",
+                badgeBg: "#1e40af", contactStart: "#eff6ff",
+                contactEnd: "#fef3c7", contactAccent: "#1e3a8a"
+            },
+            tulsi: {
+                name: "तुलसी हरित एवं केसर",
+                bgStart: "#f0fdf4", bgEnd: "#dcfce7",
+                outerBorder: "#14532d", gold: "#c27803",
+                heroStart: "#14532d", heroEnd: "#15803d",
+                cardBg: "#ffffff", cardBorder: "#16a34a",
+                heading: "#14532d", text: "#0f1f14",
+                badgeBg: "#166534", contactStart: "#ecfdf5",
+                contactEnd: "#fef3c7", contactAccent: "#166534"
+            }
+        };
+
+        const FORMAT_LABELS = {
+            mobile_fit: "मोबाइल स्क्रीन फ़िट (९:१६)",
+            portrait_4_5: "४:५ पोर्ट्रेट",
+            side_by_side: "जुड़वाँ पृष्ठ साथ-साथ (१ पीएनजी)",
+            auto_single: "एकल लंबा पोस्टर (१ पीएनजी)"
+        };
+
+        const FONT_SCALE_MAP = {
+            normal: 0.96,
+            large: 1.12,
+            xlarge: 1.26
+        };
+
+        /* २६ प्रमुख भारतीय एवं नेपाल तीर्थ स्थलों का ऑफ़लाइन शब्दकोश */
+        const OFFLINE_TEMPLE_DICT = [
+            { keys: ["महाकाल", "महाकालेश्वर", "उज्जैन", "mahakal"], text: "उज्जैन स्थित श्री महाकालेश्वर मंदिर द्वादश ज्योतिर्लिंगों में से एकमात्र दक्षिणमुखी ज्योतिर्लिंग है। शिप्रा नदी के पावन तट पर बसा यह धाम काल के स्वामी भगवान शिव की महिमा का प्रतीक है। यहाँ की विश्वप्रसिद्ध भस्म आरती में दर्शन करने से अकाल मृत्यु का भय समाप्त होता है और भक्तों को असीम आध्यात्मिक शांति प्राप्त होती है।" },
+            { keys: ["काशी", "विश्वनाथ", "वाराणसी", "बनारस", "vishwanath", "kashi"], text: "वाराणसी में पावन गंगा तट पर स्थित श्री काशी विश्वनाथ मंदिर द्वादश ज्योतिर्लिंगों में अत्यंत प्रमुख मोक्षदायिनी पीठ है। मान्यता है कि भगवान शिव के त्रिशूल पर बसी इस नगरी में बाबा विश्वनाथ के दर्शन मात्र से जन्म-जन्मांतर के पाप नष्ट होते हैं। भव्य काशी विश्वनाथ धाम कॉरिडोर इसकी प्राचीन आध्यात्मिक परंपरा को और दिव्य बनाता है।" },
+            { keys: ["अयोध्या", "राम मंदिर", "रामलला", "ayodhya", "ram mandir"], text: "पावन सरयू नदी के तट पर स्थित अयोध्या नगरी मर्यादा पुरुषोत्तम प्रभु श्रीराम की जन्मभूमि है। भव्य श्रीराम जन्मभूमि मंदिर भारतीय संस्कृति, आस्था और सनातन धर्म का सर्वोच्च प्रतीक है। यहाँ बालक रामलला के दिव्य दर्शन कर भक्तों का हृदय अपार श्रद्धा, भक्ति और सकारात्मक ऊर्जा से भर उठता है।" },
+            { keys: ["प्रयागराज", "त्रिवेणी", "संगम", "prayagraj", "sangam"], text: "तीर्थराज प्रयागराज में पतितपावनी गंगा, यमुना और अदृश्य सरस्वती नदियों का पावन त्रिवेणी संगम है। शास्त्रों में इसे सभी तीर्थों का राजा कहा गया है जहाँ स्नान व दान का अनंत पुण्य प्राप्त होता है। यहाँ स्थित लेटे हुए बड़े हनुमान जी और अक्षयवट के दर्शन यात्रा को पूर्ण फलदायी बनाते हैं।" },
+            { keys: ["चित्रकूट", "रामघाट", "कामदगिरि", "chitrakoot"], text: "मंदाकिनी नदी के किनारे बसा चित्रकूट धाम प्रभु श्रीराम, माता सीता और लक्ष्मण जी की साढ़े ग्यारह वर्षों की पावन वनवास तपोस्थली है। यहाँ कामदगिरि पर्वत की परिक्रमा करने से सभी मनोकामनाएँ पूर्ण होती हैं। रामघाट, गुप्त गोदावरी और हनुमान धारा इस तीर्थ के प्रमुख दर्शनीय स्थल हैं।" },
+            { keys: ["गोरखनाथ", "गोरखपुर", "gorakhnath"], text: "गोरखपुर स्थित श्री गोरखनाथ मंदिर नाथ संप्रदाय का प्रमुख केंद्र और महायोगी गुरु गोरखनाथ जी की पावन तपोस्थली है। यहाँ त्रेता युग से प्रज्वलित अखंड ज्योति और मकर संक्रांति का प्रसिद्ध खिचड़ी मेला करोड़ों भक्तों की आस्था का प्रतीक है। मान्यता है कि गुरु गोरखनाथ जी के दर्शन से सभी कष्ट दूर होते हैं।" },
+            { keys: ["पशुपतिनाथ", "काठमांडू", "pashupatinath"], text: "नेपाल की राजधानी काठमांडू में बागमती नदी के तट पर स्थित श्री पशुपतिनाथ मंदिर भगवान शिव का अत्यंत प्राचीन और विश्वप्रसिद्ध धाम है। इसे केदारनाथ ज्योतिर्लिंग का अर्धभाग माना जाता है जहाँ शिव पंचमुखी रूप में विराजमान हैं। यहाँ के दर्शन से प्राणी को पशु-योनि से मुक्ति और मोक्ष का आशीर्वाद मिलता है।" },
+            { keys: ["जनकपुर", "जानकी मंदिर", "janakpur", "janaki"], text: "नेपाल का जनकपुरधाम माता सीता की पावन जन्मभूमि और राजा जनक की ऐतिहासिक राजधानी है। यहाँ स्थित भव्य नौलखा जानकी मंदिर अपनी अद्भुत स्थापत्य कला और श्रीराम-जानकी विवाह की पावन स्मृतियों के लिए प्रसिद्ध है। यहाँ दर्शन करने से भक्तों के जीवन में सुख, सौभाग्य और भक्ति का वास होता है।" },
+            { keys: ["सोमनाथ", "somnath"], text: "गुजरात में अरब सागर के तट पर स्थित श्री सोमनाथ मंदिर द्वादश ज्योतिर्लिंगों में प्रथम ज्योतिर्लिंग है। पौराणिक मान्यता के अनुसार इसकी स्थापना स्वयं चंद्रदेव ने भगवान शिव की आराधना के लिए की थी। अनेक बार पुनर्निर्मित यह भव्य मंदिर भारतीय आस्था की अजेय शक्ति और गौरव का जीवंत प्रतीक है।" },
+            { keys: ["ओंकारेश्वर", "ममलेश्वर", "omkareshwar"], text: "मध्यप्रदेश में नर्मदा नदी के पावन द्वीप पर स्थित श्री ओंकारेश्वर ज्योतिर्लिंग ॐ के आकार वाले पर्वत पर विराजमान है। यहाँ भगवान शिव ओंकारेश्वर और ममलेश्वर दो दिव्य स्वरूपों में पूजे जाते हैं। मान्यता है कि सभी तीर्थों का जल यहाँ अर्पित करने से तीर्थ यात्रा को पूर्ण सिद्धि प्राप्त होती है।" },
+            { keys: ["केदारनाथ", "kedarnath"], text: "उत्तराखंड में हिमालय की गोद और मंदाकिनी नदी के समीप स्थित श्री केदारनाथ मंदिर द्वादश ज्योतिर्लिंगों व चार धामों में अत्यंत पावन है। पांडवों द्वारा स्थापित इस मंदिर में भगवान शिव बैल के पृष्ठ भाग के रूप में विराजमान हैं। दुर्गम हिमालयी दर्शन से भक्तों को असीम आध्यात्मिक शांति व मोक्ष का मार्ग मिलता है।" },
+            { keys: ["बद्रीनाथ", "बदरीनाथ", "badrinath"], text: "अलकनंदा नदी के तट पर नर-नारायण पर्वतों के मध्य स्थित श्री बद्रीनाथ धाम चार धामों में से एक प्रमुख वैष्णव तीर्थ है। यहाँ भगवान विष्णु पद्मासन मुद्रा में तपस्यारत शालिग्राम स्वरूप में विराजमान हैं। तप्त कुंड में स्नान और बद्रीविशाल के दर्शन से जीवन के समस्त संताप दूर हो जाते हैं।" },
+            { keys: ["रामेश्वरम", "रामनाथस्वामी", "rameshwaram"], text: "तमिलनाडु के पावन द्वीप पर स्थित श्री रामेश्वरम चार धामों और द्वादश ज्योतिर्लिंगों दोनों में सम्मिलित अद्वितीय तीर्थ है। लंका विजय से पूर्व स्वयं प्रभु श्रीराम ने यहाँ बालू से शिवलिंग स्थापित कर पूजा की थी। यहाँ के २२ पावन तीर्थ कुंडों में स्नान और विश्व के सबसे लंबे गलियारे का दर्शन अत्यंत पुण्यदायी है।" },
+            { keys: ["द्वारका", "द्वारकाधीश", "dwarka", "dwarkadhish"], text: "गोमती नदी और अरब सागर के संगम पर बसी द्वारका नगरी भगवान श्रीकृष्ण की पावन कर्मभूमि और चार धामों में प्रमुख तीर्थ है। यहाँ स्थित भव्य द्वारकाधीश जगत मंदिर की ५२ गज की ध्वजा दिन में कई बार बदली जाती है। नागेश्वर ज्योतिर्लिंग और भेंट द्वारका इस पावन क्षेत्र की महिमा को और बढ़ाते हैं।" },
+            { keys: ["नागेश्वर", "nageshwar"], text: "गुजरात के द्वारका के समीप स्थित श्री नागेश्वर मंदिर द्वादश ज्योतिर्लिंगों में प्रमुख है जो सभी प्रकार के विष और भय से रक्षा करने वाला माना जाता है। यहाँ भगवान शिव की विशालकाय ध्यानमग्न प्रतिमा और प्राचीन गर्भगृह भक्तों को अद्भुत आध्यात्मिक अनुभूति प्रदान करते हैं।" },
+            { keys: ["तिरुपति", "बालाजी", "तिरुमाला", "tirupati", "balaji"], text: "आंध्र प्रदेश की सप्तगिरि पहाड़ियों पर स्थित श्री तिरुपति बालाजी (वेंकटेश्वर स्वामी) मंदिर विश्व के सबसे प्रसिद्ध वैष्णव तीर्थों में से एक है। कलियुग के प्रत्यक्ष देवता माने जाने वाले भगवान वेंकटेश्वर भक्तों की हर सच्ची प्रार्थना स्वीकार करते हैं। यहाँ के दिव्य दर्शन और लड्डू प्रसाद की महिमा जगत प्रसिद्ध है।" },
+            { keys: ["जगन्नाथ", "पुरी", "jagannath", "puri"], text: "ओडिशा के समुद्र तट पर स्थित श्री जगन्नाथ पुरी चार धामों में से एक पावन और रहस्यमय तीर्थ है। यहाँ भगवान श्रीकृष्ण अपने बड़े भाई बलभद्र और बहन सुभद्रा के साथ काष्ठ विग्रह रूप में विराजमान हैं। यहाँ की विश्वप्रसिद्ध रथ यात्रा और महाप्रसाद की महिमा सनातन धर्म में अद्वितीय मानी जाती है।" },
+            { keys: ["हम्पी", "विरूपाक्ष", "hampi", "virupaksha"], text: "कर्नाटक में तुंगभद्रा नदी के किनारे स्थित हम्पी प्राचीन विजयनगर साम्राज्य की गौरवशाली राजधानी और रामायणकालीन किष्किंधा क्षेत्र है। यहाँ का प्राचीन श्री विरूपाक्ष मंदिर और पाषाण रथ भारतीय स्थापत्य कला के अनुपम उदाहरण हैं। अंजनाद्रि पर्वत को भगवान हनुमान जी की जन्मस्थली माना जाता है।" },
+            { keys: ["त्र्यंबकेश्वर", "नासिक", "trimbakeshwar", "nashik"], text: "महाराष्ट्र के नासिक जिले में ब्रह्मगिरि पर्वत की तलहटी में स्थित श्री त्र्यंबकेश्वर द्वादश ज्योतिर्लिंगों में अद्वितीय है। यहाँ एक ही गर्भगृह में ब्रह्मा, विष्णु और महेश तीनों देवों के प्रतीक रूप में तीन छोटे लिंग विराजमान हैं। यहीं से पावन गोदावरी नदी का उद्गम होता है।" },
+            { keys: ["भीमाशंकर", "bhimashankar"], text: "महाराष्ट्र की सह्याद्रि पर्वतमाला में स्थित श्री भीमाशंकर ज्योतिर्लिंग घने वनों और प्राकृतिक सौंदर्य के मध्य बसा पावन शिवधाम है। पौराणिक कथा के अनुसार भगवान शिव ने त्रिपुरासुर का संहार कर यहीं विश्राम किया था। यहाँ से भीमा नदी का उद्गम होता है और दर्शन से भक्तों को अभय वरदान मिलता है।" },
+            { keys: ["घृष्णेश्वर", "एलोरा", "grishneshwar"], text: "महाराष्ट्र के छत्रपति संभाजीनगर में एलोरा की गुफाओं के समीप स्थित श्री घृष्णेश्वर द्वादश ज्योतिर्लिंगों में बारहवाँ और अंतिम ज्योतिर्लिंग है। लाल पत्थरों से निर्मित इस सुंदर मंदिर का पुनर्निर्माण पुण्यश्लोक अहिल्याबाई होल्कर ने करवाया था। यहाँ के दर्शन से द्वादश ज्योतिर्लिंग यात्रा का पूर्ण फल प्राप्त होता है।" },
+            { keys: ["मल्लिकार्जुन", "श्रीशैलम", "mallikarjuna", "srisailam"], text: "आंध्र प्रदेश में कृष्णा नदी के तट पर नल्लामाला पर्वत पर स्थित श्री मल्लिकार्जुन मंदिर ज्योतिर्लिंग और शक्तिपीठ दोनों का पावन संगम है। यहाँ भगवान शिव मल्लिकार्जुन और माता पार्वती भ्रमराम्बा के रूप में विराजमान हैं। इसे दक्षिण का कैलाश कहा जाता है।" },
+            { keys: ["बैद्यनाथ", "देवघर", "बाबाधाम", "baidyanath", "deoghar"], text: "झारखंड के देवघर में स्थित श्री बैद्यनाथ धाम द्वादश ज्योतिर्लिंगों में से एक और मनोकामना लिंग के रूप में विश्वप्रसिद्ध है। मान्यता है कि यहाँ सच्चे मन से जल अर्पित करने वाले भक्तों की सभी कामनाएँ पूर्ण होती हैं। श्रावण मास में करोड़ों कांवड़िए सुल्तानगंज से गंगाजल लाकर बाबा को अर्पित करते हैं।" },
+            { keys: ["मथुरा", "वृंदावन", "बांके बिहारी", "mathura", "vrindavan"], text: "पावन यमुना तट पर बसी मथुरा भगवान श्रीकृष्ण की जन्मभूमि और वृंदावन उनकी दिव्य बाल लीलाओं की पावन भूमि है। यहाँ श्रीकृष्ण जन्मस्थान, श्री बांके बिहारी मंदिर और प्रेम मंदिर में दर्शन कर भक्त भक्तिरस में सराबोर हो जाते हैं। ब्रज की रज को अत्यंत पवित्र माना गया है।" },
+            { keys: ["हरिद्वार", "हर की पौड़ी", "haridwar"], text: "उत्तराखंड में स्थित हरिद्वार सप्तपुरियों में से एक है जहाँ पतितपावनी गंगा पर्वतों से उतरकर मैदानी क्षेत्र में प्रवेश करती हैं। हर की पौड़ी पर होने वाली संध्याकालीन दिव्य गंगा आरती का दृश्य अत्यंत मनमोहक और आध्यात्मिक होता है। यहाँ गंगा स्नान से तन-मन पावन हो जाता है।" },
+            { keys: ["वैष्णो देवी", "कटरा", "vaishno devi"], text: "जम्मू के कटरा में त्रिकुटा पर्वत की पावन गुफा में विराजमान माता वैष्णो देवी तीन दिव्य पिंडियों (महाकाली, महालक्ष्मी, महासरस्वती) के रूप में पूजी जाती हैं। दुर्गम पहाड़ी चढ़ाई के बाद माता के दरबार में पहुँचते ही भक्तों की सारी थकान दूर हो जाती है और असीम कृपा प्राप्त होती है।" }
+        ];
+
+        /* =========================================================
+           २. सामान्य सहायक फ़ंक्शन
+           ========================================================= */
+        function $(id) {
+            return document.getElementById(id);
+        }
+        function safeTrim(v) {
+            return typeof v === "string" ? v.trim() : "";
+        }
+        function getTodayISO() {
+            const d = new Date();
+            return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        }
+        function toDev(val) {
+            const m = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
+            return String(val).replace(/[0-9]/g, function (c) { return m[Number(c)]; });
+        }
+        function formatHindiDate(iso) {
+            if (!iso) return "";
+            const p = String(iso).split("-");
+            if (p.length !== 3) return iso;
+            return toDev(p[2]) + "/" + toDev(p[1]) + "/" + toDev(p[0]);
+        }
+        function formatBytesHindi(bytes) {
+            if (!bytes || bytes <= 0) return "—";
+            if (bytes < 1024 * 1024) return toDev(Math.round(bytes / 1024)) + " KB";
+            return toDev((bytes / (1024 * 1024)).toFixed(2)) + " MB";
+        }
+        function genId() {
+            return "yd_" + Date.now() + "_" + Math.floor(Math.random() * 9999);
+        }
+
+        let toastTimer = null;
+        function showToast(msg, isErr) {
+            const el = $("toast-box");
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove("hidden", "err");
+            if (isErr) el.classList.add("err");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                el.classList.add("hidden");
+            }, 2800);
+        }
+
+        function setSystemStatus(msg) {
+            const el = $("bottom-system-status");
+            if (el) el.textContent = msg;
+        }
+
+        function setDownloadStatus(msg, kind) {
+            const box = $("download-status-box");
+            if (!box) return;
+            box.textContent = msg;
+            box.className = "info-banner " + (kind === "err" ? "err" : (kind === "warn" ? "warn" : "ok"));
+        }
+
+        /* =========================================================
+           ३. राज्य (State) एवं ३-स्तरीय संग्रह
+           ========================================================= */
+        let storageTier = "memory";
+        let dbInstance = null;
+        let memoryArchive = [];
+
+        let persistentSettings = {
+            topBanner: "",
+            bottomBanner: "",
+            title: DEFAULTS.title,
+            mantra: DEFAULTS.mantra,
+            caption: DEFAULTS.caption,
+            contact: Object.assign({}, DEFAULTS.contact),
+            theme: "saffron",
+            layoutMode: "mobile_fit",
+            fontSize: "large",
+            boldText: true,
+            hdPng: true
+        };
+
+        function createFreshDayState() {
+            return {
+                id: null,
+                date: getTodayISO(),
+                title: persistentSettings.title || DEFAULTS.title,
+                mantra: persistentSettings.mantra || DEFAULTS.mantra,
+                caption: persistentSettings.caption || DEFAULTS.caption,
+                topBanner: persistentSettings.topBanner || "",
+                bottomBanner: persistentSettings.bottomBanner || "",
+                stops: ["", ""],
+                places: [{ name: "", importance: "" }],
+                mainPhoto: "",
+                photoZoom: 100,
+                photoX: 0,
+                photoY: 0,
+                authorName: "",
+                contact: Object.assign({}, DEFAULTS.contact, persistentSettings.contact || {}),
+                theme: THEMES[persistentSettings.theme] ? persistentSettings.theme : "saffron",
+                layoutMode: FORMAT_LABELS[persistentSettings.layoutMode] ? persistentSettings.layoutMode : "mobile_fit",
+                fontSize: FONT_SCALE_MAP[persistentSettings.fontSize] ? persistentSettings.fontSize : "large",
+                boldText: persistentSettings.boldText !== false,
+                hdPng: persistentSettings.hdPng !== false
+            };
+        }
+
+        let state = createFreshDayState();
+
+        /* निर्यात कैश */
+        let cachedPngBlob = null, cachedPngUrl = "", cachedPngDataUrl = "";
+        let cachedJudwaBlob = null, cachedJudwaUrl = "", cachedJudwaDataUrl = "";
+        let cachedPdfBlob = null, cachedPdfUrl = "";
+
+        function scheduleRevoke(url, ms) {
+            if (!url) return;
+            setTimeout(function () {
+                try { URL.revokeObjectURL(url); } catch (e) {}
+            }, ms || 90000);
+        }
+
+        function invalidateExportCache() {
+            if (cachedPngUrl) scheduleRevoke(cachedPngUrl, 90000);
+            if (cachedJudwaUrl) scheduleRevoke(cachedJudwaUrl, 90000);
+            if (cachedPdfUrl) scheduleRevoke(cachedPdfUrl, 90000);
+            cachedPngBlob = null; cachedPngUrl = ""; cachedPngDataUrl = "";
+            cachedJudwaBlob = null; cachedJudwaUrl = ""; cachedJudwaDataUrl = "";
+            cachedPdfBlob = null; cachedPdfUrl = "";
+        }
+
+        const DB_NAME = "TirthYatraDB_v2";
+        const STORE_NAME = "entries";
+        const LS_ARCHIVE_KEY = "ty_archive_v3";
+        const LS_SETTINGS_KEY = "ty_settings_v3";
+
+        function testLocalStorage() {
+            try {
+                localStorage.setItem("__ty_ok__", "1");
+                localStorage.removeItem("__ty_ok__");
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function updateStorageLabel() {
+            const el = $("storage-tier-label");
+            if (!el) return;
+            if (storageTier === "indexeddb") el.textContent = "सक्रिय संग्रह माध्यम: IndexedDB (स्थायी एवं उच्च क्षमता)";
+            else if (storageTier === "localstorage") el.textContent = "सक्रिय संग्रह माध्यम: लोकल स्टोरेज (सुरक्षित)";
+            else el.textContent = "सक्रिय संग्रह माध्यम: अस्थायी मेमोरी (बैकअप डाउनलोड करें)";
+        }
+
+        function savePersistentSettings() {
+            persistentSettings.topBanner = state.topBanner;
+            persistentSettings.bottomBanner = state.bottomBanner;
+            persistentSettings.title = state.title;
+            persistentSettings.mantra = state.mantra;
+            persistentSettings.caption = state.caption;
+            persistentSettings.contact = Object.assign({}, state.contact);
+            persistentSettings.theme = state.theme;
+            persistentSettings.layoutMode = state.layoutMode;
+            persistentSettings.fontSize = state.fontSize;
+            persistentSettings.boldText = state.boldText;
+            persistentSettings.hdPng = state.hdPng;
+            try {
+                localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(persistentSettings));
+            } catch (e) {}
+        }
+
+        function initStorage() {
+            return new Promise(function (resolve) {
+                try {
+                    const sRaw = localStorage.getItem(LS_SETTINGS_KEY);
+                    if (sRaw) {
+                        const parsed = JSON.parse(sRaw);
+                        if (parsed && typeof parsed === "object") {
+                            persistentSettings = Object.assign({}, persistentSettings, parsed);
+                            if (parsed.contact) {
+                                persistentSettings.contact = Object.assign({}, DEFAULTS.contact, parsed.contact);
+                            }
+                        }
+                    }
+                } catch (e) {}
+
+                if (typeof indexedDB === "undefined") {
+                    storageTier = testLocalStorage() ? "localstorage" : "memory";
+                    updateStorageLabel();
+                    resolve();
+                    return;
+                }
+
+                let done = false;
+                const timer = setTimeout(function () {
+                    if (!done) {
+                        done = true;
+                        storageTier = testLocalStorage() ? "localstorage" : "memory";
+                        updateStorageLabel();
+                        resolve();
+                    }
+                }, 1200);
+
+                try {
+                    const req = indexedDB.open(DB_NAME, 1);
+                    req.onupgradeneeded = function (ev) {
+                        const db = ev.target.result;
+                        if (!db.objectStoreNames.contains(STORE_NAME)) {
+                            db.createObjectStore(STORE_NAME, { keyPath: "id" });
+                        }
+                    };
+                    req.onsuccess = function (ev) {
+                        if (!done) {
+                            done = true;
+                            clearTimeout(timer);
+                            dbInstance = ev.target.result;
+                            storageTier = "indexeddb";
+                            updateStorageLabel();
+                            resolve();
+                        }
+                    };
+                    req.onerror = function () {
+                        if (!done) {
+                            done = true;
+                            clearTimeout(timer);
+                            storageTier = testLocalStorage() ? "localstorage" : "memory";
+                            updateStorageLabel();
+                            resolve();
+                        }
+                    };
+                } catch (e) {
+                    if (!done) {
+                        done = true;
+                        clearTimeout(timer);
+                        storageTier = testLocalStorage() ? "localstorage" : "memory";
+                        updateStorageLabel();
+                        resolve();
+                    }
+                }
+            });
+        }
+
+        function fallbackSaveLS() {
+            try { localStorage.setItem(LS_ARCHIVE_KEY, JSON.stringify(memoryArchive)); } catch (e) {}
+        }
+
+        function loadFromLS() {
+            try {
+                const raw = localStorage.getItem(LS_ARCHIVE_KEY);
+                if (raw) {
+                    const arr = JSON.parse(raw);
+                    if (Array.isArray(arr)) {
+                        arr.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+                        memoryArchive = arr;
+                        return arr;
+                    }
+                }
+            } catch (e) {}
+            return memoryArchive;
+        }
+
+        function dbPutEntry(entry) {
+            return new Promise(function (resolve) {
+                const idx = memoryArchive.findIndex(function (x) { return x.id === entry.id; });
+                if (idx >= 0) memoryArchive[idx] = entry;
+                else memoryArchive.unshift(entry);
+                if (storageTier === "indexeddb" && dbInstance) {
+                    try {
+                        const tx = dbInstance.transaction([STORE_NAME], "readwrite");
+                        tx.objectStore(STORE_NAME).put(entry);
+                        tx.oncomplete = function () { resolve(true); };
+                        tx.onerror = function () { fallbackSaveLS(); resolve(true); };
+                        return;
+                    } catch (e) {}
+                }
+                fallbackSaveLS();
+                resolve(true);
+            });
+        }
+
+        function dbGetAllEntries() {
+            return new Promise(function (resolve) {
+                if (storageTier === "indexeddb" && dbInstance) {
+                    try {
+                        const tx = dbInstance.transaction([STORE_NAME], "readonly");
+                        const req = tx.objectStore(STORE_NAME).getAll();
+                        req.onsuccess = function () {
+                            const list = Array.isArray(req.result) ? req.result : [];
+                            list.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+                            memoryArchive = list;
+                            resolve(list);
+                        };
+                        req.onerror = function () { resolve(loadFromLS()); };
+                        return;
+                    } catch (e) {}
+                }
+                resolve(loadFromLS());
+            });
+        }
+
+        function dbDeleteEntry(id) {
+            return new Promise(function (resolve) {
+                memoryArchive = memoryArchive.filter(function (x) { return x.id !== id; });
+                if (storageTier === "indexeddb" && dbInstance) {
+                    try {
+                        const tx = dbInstance.transaction([STORE_NAME], "readwrite");
+                        tx.objectStore(STORE_NAME).delete(id);
+                        tx.oncomplete = function () { resolve(true); };
+                        tx.onerror = function () { fallbackSaveLS(); resolve(true); };
+                        return;
+                    } catch (e) {}
+                }
+                fallbackSaveLS();
+                resolve(true);
+            });
+        }
+
+        /* =========================================================
+           ४. बुलेटप्रूफ़ इमेज अपलोड एवं संपीड़न पाइपलाइन
+           ========================================================= */
+        function readAndCompressImage(file, maxW, quality) {
+            return new Promise(function (resolve, reject) {
+                if (!file) { reject(new Error("कोई फ़ाइल नहीं चुनी गई")); return; }
+                let usedObjectUrl = "";
+
+                function processSrc(src) {
+                    const img = new Image();
+                    img.onload = function () {
+                        try {
+                            let w = img.naturalWidth || img.width || 800;
+                            let h = img.naturalHeight || img.height || 600;
+                            if (w > maxW) {
+                                h = Math.round(h * (maxW / w));
+                                w = maxW;
+                            }
+                            const c = document.createElement("canvas");
+                            c.width = Math.max(1, w);
+                            c.height = Math.max(1, h);
+                            const ctx = c.getContext("2d");
+                            ctx.fillStyle = "#ffffff";
+                            ctx.fillRect(0, 0, c.width, c.height);
+                            ctx.drawImage(img, 0, 0, c.width, c.height);
+                            const outUrl = c.toDataURL("image/jpeg", quality || 0.88);
+                            if (usedObjectUrl) { try { URL.revokeObjectURL(usedObjectUrl); } catch (e) {} }
+                            resolve(outUrl);
+                        } catch (err) {
+                            if (usedObjectUrl) { try { URL.revokeObjectURL(usedObjectUrl); } catch (e) {} }
+                            resolve(src);
+                        }
+                    };
+                    img.onerror = function () {
+                        if (usedObjectUrl) { try { URL.revokeObjectURL(usedObjectUrl); } catch (e) {} }
+                        reject(new Error("चित्र लोड नहीं हो सका"));
+                    };
+                    img.src = src;
+                }
+
+                function tryObjectUrl() {
+                    try {
+                        usedObjectUrl = URL.createObjectURL(file);
+                        processSrc(usedObjectUrl);
+                    } catch (e2) {
+                        reject(new Error("फ़ाइल पढ़ने में त्रुटि"));
+                    }
+                }
+
+                try {
+                    const reader = new FileReader();
+                    reader.onload = function (ev) {
+                        if (ev && ev.target && ev.target.result) processSrc(ev.target.result);
+                        else tryObjectUrl();
+                    };
+                    reader.onerror = function () { tryObjectUrl(); };
+                    reader.readAsDataURL(file);
+                } catch (e) {
+                    tryObjectUrl();
+                }
+            });
+        }
+
+        function loadImageObj(src) {
+            return new Promise(function (resolve) {
+                if (!src) { resolve(null); return; }
+                const im = new Image();
+                im.onload = function () { resolve(im); };
+                im.onerror = function () { resolve(null); };
+                im.src = src;
+            });
+        }
+
+        /* =========================================================
+           ५. फ़ॉर्म यूआई अपडेट एवं रेंडरिंग
+           ========================================================= */
+        function updatePassportLiveTransform() {
+            const img = $("preview-img-main-photo");
+            if (!img) return;
+            const z = (state.photoZoom || 100) / 100;
+            const tx = (state.photoX || 0) * 0.35;
+            const ty = (state.photoY || 0) * 0.35;
+            img.style.transform = "translate(" + tx + "%, " + ty + "%) scale(" + z + ")";
+        }
+
+        function refreshUploadPreviews() {
+            const topWrap = $("preview-wrap-top-banner"), topImg = $("preview-img-top-banner"), topStat = $("status-top-banner");
+            if (state.topBanner) {
+                if (topImg) topImg.src = state.topBanner;
+                if (topWrap) topWrap.classList.remove("hidden");
+                if (topStat) { topStat.textContent = "✅ शीर्ष बैनर अपलोड सफल"; topStat.className = "status-pill ok"; }
+            } else {
+                if (topImg) topImg.src = "";
+                if (topWrap) topWrap.classList.add("hidden");
+                if (topStat) { topStat.textContent = "वैकल्पिक"; topStat.className = "status-pill"; }
+            }
+
+            const botWrap = $("preview-wrap-bottom-banner"), botImg = $("preview-img-bottom-banner"), botStat = $("status-bottom-banner");
+            if (state.bottomBanner) {
+                if (botImg) botImg.src = state.bottomBanner;
+                if (botWrap) botWrap.classList.remove("hidden");
+                if (botStat) { botStat.textContent = "✅ अंतिम बैनर अपलोड सफल"; botStat.className = "status-pill ok"; }
+            } else {
+                if (botImg) botImg.src = "";
+                if (botWrap) botWrap.classList.add("hidden");
+                if (botStat) { botStat.textContent = "वैकल्पिक"; botStat.className = "status-pill"; }
+            }
+
+            const mImg = $("preview-img-main-photo"), mPh = $("placeholder-main-photo"), mCtrl = $("photo-controls-wrap"), mStat = $("status-main-photo");
+            if (state.mainPhoto) {
+                if (mImg) { mImg.src = state.mainPhoto; mImg.classList.remove("hidden"); }
+                if (mPh) mPh.classList.add("hidden");
+                if (mCtrl) mCtrl.classList.remove("hidden");
+                if (mStat) { mStat.textContent = "✅ मुख्य चित्र अपलोड सफल"; mStat.className = "status-pill ok"; }
+                updatePassportLiveTransform();
+            } else {
+                if (mImg) { mImg.src = ""; mImg.classList.add("hidden"); }
+                if (mPh) mPh.classList.remove("hidden");
+                if (mCtrl) mCtrl.classList.add("hidden");
+                if (mStat) { mStat.textContent = "वैकल्पिक"; mStat.className = "status-pill"; }
+            }
+        }
+
+        function updateMiniContactPreview() {
+            const c = state.contact || DEFAULTS.contact;
+            const theme = THEMES[state.theme] || THEMES.saffron;
+            const mini = $("mini-contact-preview"), rib = $("mini-card-ribbon"), titleEl = $("mini-card-title");
+            if (!mini || !rib || !titleEl) return;
+
+            mini.style.background = "linear-gradient(160deg, " + theme.contactStart + " 0%, " + theme.contactEnd + " 100%)";
+            mini.style.borderColor = theme.gold;
+            rib.style.background = "linear-gradient(135deg, " + theme.heroStart + " 0%, " + theme.heroEnd + " 50%, " + theme.heroStart + " 100%)";
+            titleEl.textContent = "✦ " + (safeTrim(c.org) || DEFAULTS.contact.org) + " ✦";
+            titleEl.style.fontFamily = "'" + (c.titleFont || "Yatra One") + "', 'Noto Sans Devanagari', serif";
+
+            const addrEl = $("mini-card-addr");
+            if (addrEl) {
+                if (safeTrim(c.address)) { addrEl.textContent = "📍 " + safeTrim(c.address); addrEl.classList.remove("hidden"); }
+                else addrEl.classList.add("hidden");
+            }
+
+            const c1 = $("mini-card-c1");
+            if (c1) {
+                if (safeTrim(c.c1Name) || safeTrim(c.c1Phone)) {
+                    $("mini-c1-role").textContent = (safeTrim(c.c1Role) || "व्यवस्थापक").replace(/:$/, "");
+                    $("mini-c1-role").style.background = theme.badgeBg;
+                    $("mini-c1-name").textContent = safeTrim(c.c1Name);
+                    const p1 = $("mini-c1-phone");
+                    if (safeTrim(c.c1Phone)) { p1.textContent = "☎ " + safeTrim(c.c1Phone); p1.style.background = theme.contactAccent; p1.classList.remove("hidden"); }
+                    else p1.classList.add("hidden");
+                    c1.classList.remove("hidden");
+                } else c1.classList.add("hidden");
+            }
+
+            const c2 = $("mini-card-c2");
+            if (c2) {
+                if (safeTrim(c.c2Name) || safeTrim(c.c2Phone)) {
+                    $("mini-c2-role").textContent = (safeTrim(c.c2Role) || "सम्पर्क").replace(/:$/, "");
+                    $("mini-c2-role").style.background = theme.badgeBg;
+                    $("mini-c2-name").textContent = safeTrim(c.c2Name);
+                    const p2 = $("mini-c2-phone");
+                    if (safeTrim(c.c2Phone)) { p2.textContent = "☎ " + safeTrim(c.c2Phone); p2.style.background = theme.contactAccent; p2.classList.remove("hidden"); }
+                    else p2.classList.add("hidden");
+                    c2.classList.remove("hidden");
+                } else c2.classList.add("hidden");
+            }
+
+            const srv = $("mini-card-srv"), srvText = $("mini-srv-text");
+            if (srv && srvText) {
+                if (safeTrim(c.services)) { srvText.textContent = safeTrim(c.services); srv.classList.remove("hidden"); }
+                else srv.classList.add("hidden");
+            }
+        }
+
+        function renderRouteStops() {
+            const box = $("route-stops-container");
+            if (!box) return;
+            box.innerHTML = "";
+            if (!Array.isArray(state.stops) || state.stops.length === 0) state.stops = [""];
+            state.stops.forEach(function (val, idx) {
+                const row = document.createElement("div");
+                row.className = "route-row";
+
+                const num = document.createElement("span");
+                num.className = "route-num";
+                num.textContent = toDev(idx + 1);
+
+                const inp = document.createElement("input");
+                inp.type = "text";
+                inp.value = val || "";
+                inp.placeholder = idx === 0 ? "प्रारंभ स्थान (जैसे: मंदसौर)" : "अगला शहर / पहुँच स्थान";
+                inp.setAttribute("data-stop-idx", String(idx));
+                inp.className = "stop-input";
+
+                const upBtn = document.createElement("button");
+                upBtn.type = "button";
+                upBtn.className = "icon-btn";
+                upBtn.setAttribute("data-action", "stop-up");
+                upBtn.setAttribute("data-idx", String(idx));
+                upBtn.textContent = "↑";
+
+                const dnBtn = document.createElement("button");
+                dnBtn.type = "button";
+                dnBtn.className = "icon-btn";
+                dnBtn.setAttribute("data-action", "stop-down");
+                dnBtn.setAttribute("data-idx", String(idx));
+                dnBtn.textContent = "↓";
+
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "icon-btn del";
+                delBtn.setAttribute("data-action", "stop-del");
+                delBtn.setAttribute("data-idx", String(idx));
+                delBtn.textContent = "✕";
+
+                row.appendChild(num);
+                row.appendChild(inp);
+                row.appendChild(upBtn);
+                row.appendChild(dnBtn);
+                row.appendChild(delBtn);
+                box.appendChild(row);
+            });
+        }
+
+        function renderPlaces() {
+            const box = $("places-container");
+            if (!box) return;
+            box.innerHTML = "";
+            if (!Array.isArray(state.places) || state.places.length === 0) state.places = [{ name: "", importance: "" }];
+            state.places.forEach(function (pl, idx) {
+                const card = document.createElement("div");
+                card.className = "place-card";
+
+                const head = document.createElement("div");
+                head.className = "card-head";
+
+                const lbl = document.createElement("span");
+                lbl.className = "card-title";
+                lbl.style.fontSize = "13px";
+                lbl.textContent = "मंदिर / स्थल " + toDev(idx + 1);
+
+                const ctrls = document.createElement("div");
+                ctrls.style.display = "flex";
+                ctrls.style.gap = "5px";
+
+                const upBtn = document.createElement("button");
+                upBtn.type = "button";
+                upBtn.className = "icon-btn";
+                upBtn.style.height = "30px";
+                upBtn.setAttribute("data-action", "place-up");
+                upBtn.setAttribute("data-idx", String(idx));
+                upBtn.textContent = "↑";
+
+                const dnBtn = document.createElement("button");
+                dnBtn.type = "button";
+                dnBtn.className = "icon-btn";
+                dnBtn.style.height = "30px";
+                dnBtn.setAttribute("data-action", "place-down");
+                dnBtn.setAttribute("data-idx", String(idx));
+                dnBtn.textContent = "↓";
+
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "btn btn-danger-soft";
+                delBtn.setAttribute("data-action", "place-del");
+                delBtn.setAttribute("data-idx", String(idx));
+                delBtn.textContent = "हटाएँ";
+
+                ctrls.appendChild(upBtn);
+                ctrls.appendChild(dnBtn);
+                ctrls.appendChild(delBtn);
+                head.appendChild(lbl);
+                head.appendChild(ctrls);
+
+                const nameInp = document.createElement("input");
+                nameInp.type = "text";
+                nameInp.value = pl.name || "";
+                nameInp.placeholder = "मंदिर / स्थल का नाम (जैसे: महाकालेश्वर मंदिर उज्जैन)";
+                nameInp.className = "place-name-input";
+                nameInp.setAttribute("data-place-idx", String(idx));
+
+                const impHead = document.createElement("div");
+                impHead.className = "card-head";
+
+                const impLbl = document.createElement("span");
+                impLbl.className = "field-label";
+                impLbl.style.margin = "0";
+                impLbl.textContent = "उस स्थान का महत्व";
+
+                const aiBtn = document.createElement("button");
+                aiBtn.type = "button";
+                aiBtn.className = "btn btn-ai";
+                aiBtn.setAttribute("data-action", "place-ai");
+                aiBtn.setAttribute("data-idx", String(idx));
+                aiBtn.textContent = "✨ स्वतः जानकारी लिखें";
+
+                impHead.appendChild(impLbl);
+                impHead.appendChild(aiBtn);
+
+                const impTa = document.createElement("textarea");
+                impTa.rows = 4;
+                impTa.value = pl.importance || "";
+                impTa.placeholder = "इस स्थान का धार्मिक व ऐतिहासिक महत्व लिखें या ऊपर 'स्वतः जानकारी लिखें' दबाएँ।";
+                impTa.className = "place-imp-input";
+                impTa.setAttribute("data-place-idx", String(idx));
+
+                card.appendChild(head);
+                card.appendChild(nameInp);
+                card.appendChild(impHead);
+                card.appendChild(impTa);
+                box.appendChild(card);
+            });
+        }
+
+        function updateOptionButtons() {
+            document.querySelectorAll(".theme-btn").forEach(function (b) {
+                b.classList.toggle("active", b.getAttribute("data-theme") === state.theme);
+            });
+            document.querySelectorAll(".layout-btn").forEach(function (b) {
+                b.classList.toggle("active", b.getAttribute("data-layout") === state.layoutMode);
+            });
+            document.querySelectorAll(".font-size-btn").forEach(function (b) {
+                b.classList.toggle("active", b.getAttribute("data-fontsize") === state.fontSize);
+            });
+        }
+
+        function syncFormFromState() {
+            if ($("input-title")) $("input-title").value = state.title || DEFAULTS.title;
+            if ($("input-mantra")) $("input-mantra").value = state.mantra || DEFAULTS.mantra;
+            if ($("input-date")) $("input-date").value = state.date || getTodayISO();
+            if ($("input-caption")) $("input-caption").value = state.caption || DEFAULTS.caption;
+            if ($("input-author-name")) $("input-author-name").value = state.authorName || "";
+
+            const c = state.contact || DEFAULTS.contact;
+            if ($("chk-show-contact")) $("chk-show-contact").checked = c.show !== false;
+            if ($("contact-title-font")) $("contact-title-font").value = c.titleFont || "Yatra One";
+            if ($("contact-org")) $("contact-org").value = c.org || "";
+            if ($("contact-address")) $("contact-address").value = c.address || "";
+            if ($("contact-c1-role")) $("contact-c1-role").value = c.c1Role || "";
+            if ($("contact-c1-name")) $("contact-c1-name").value = c.c1Name || "";
+            if ($("contact-c1-phone")) $("contact-c1-phone").value = c.c1Phone || "";
+            if ($("contact-c2-role")) $("contact-c2-role").value = c.c2Role || "";
+            if ($("contact-c2-name")) $("contact-c2-name").value = c.c2Name || "";
+            if ($("contact-c2-phone")) $("contact-c2-phone").value = c.c2Phone || "";
+            if ($("contact-services")) $("contact-services").value = c.services || "";
+
+            if ($("range-photo-zoom")) $("range-photo-zoom").value = state.photoZoom || 100;
+            if ($("range-photo-x")) $("range-photo-x").value = state.photoX || 0;
+            if ($("range-photo-y")) $("range-photo-y").value = state.photoY || 0;
+            if ($("label-photo-zoom")) $("label-photo-zoom").textContent = toDev(state.photoZoom || 100) + "%";
+            if ($("label-photo-x")) $("label-photo-x").textContent = toDev(state.photoX || 0);
+            if ($("label-photo-y")) $("label-photo-y").textContent = toDev(state.photoY || 0);
+
+            if ($("chk-bold-text")) $("chk-bold-text").checked = state.boldText !== false;
+            if ($("chk-hd-png")) $("chk-hd-png").checked = state.hdPng !== false;
+
+            updateOptionButtons();
+            updateMiniContactPreview();
+            refreshUploadPreviews();
+            renderRouteStops();
+            renderPlaces();
+        }
+
+        /* =========================================================
+           ६. स्मार्ट स्वतः जानकारी इंजन (Gemini API → ऑफ़लाइन शब्दकोश)
+           ========================================================= */
+        function lookupOfflineTemple(placeName) {
+            const norm = safeTrim(placeName).toLowerCase();
+            if (!norm) return "";
+            for (let i = 0; i < OFFLINE_TEMPLE_DICT.length; i++) {
+                const entry = OFFLINE_TEMPLE_DICT[i];
+                for (let j = 0; j < entry.keys.length; j++) {
+                    if (norm.indexOf(entry.keys[j].toLowerCase()) !== -1) {
+                        return entry.text;
+                    }
+                }
+            }
+            return "";
+        }
+
+        async function fetchFromGemini(placeName, routeContext) {
+            const apiKey = "";
+            const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=" + apiKey;
+            const prompt = "आप एक भारतीय तीर्थ यात्रा विद्वान हैं। तीर्थ स्थल \"" + placeName + "\" (यात्रा मार्ग संदर्भ: " + (routeContext || "भारत") + ") का धार्मिक महत्व, ऐतिहासिक मान्यता और प्रमुख विशेषता शुद्ध सरल हिंदी (देवनागरी) में ठीक 4 से 5 संक्षिप्त पंक्तियों में लिखें। हिंदी वर्तनी में थोड़ी त्रुटि हो तो भी सही मंदिर पहचानें। कोई बुलेट, शीर्षक या अंग्रेजी शब्द न जोड़ें।";
+            const resp = await fetch(apiUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }],
+                    tools: [{ google_search: {} }]
+                })
+            });
+            if (!resp.ok) throw new Error("ऑनलाइन सेवा अनुपलब्ध");
+            const data = await resp.json();
+            const text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+            if (!text || text.trim().length < 20) throw new Error("रिक्त उत्तर");
+            return text.trim();
+        }
+
+        async function autoFillSinglePlace(idx, btnEl) {
+            const pl = state.places[idx];
+            const pName = safeTrim(pl && pl.name);
+            if (!pName) {
+                showToast("कृपया पहले मंदिर या स्थल का नाम लिखें।", true);
+                return;
+            }
+            const routeCtx = state.stops.map(safeTrim).filter(Boolean).join(", ");
+            const oldTxt = btnEl ? btnEl.textContent : "";
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.innerHTML = '<span class="spinner"></span> खोज जारी...';
+            }
+            try {
+                let text = "";
+                try {
+                    text = await fetchFromGemini(pName, routeCtx);
+                } catch (e1) {
+                    text = lookupOfflineTemple(pName);
+                }
+                if (!text) {
+                    text = pName + " एक अत्यंत पावन एवं श्रद्धेय तीर्थ स्थल है जहाँ दूर-दूर से श्रद्धालु दर्शन और आध्यात्मिक शांति के लिए आते हैं। यहाँ का शांत वातावरण, प्राचीन धार्मिक परंपरा और भक्तों की अटूट आस्था इस स्थान को अत्यंत विशेष बनाती है। यहाँ दर्शन करने से मन को असीम शांति और सकारात्मक ऊर्जा की प्राप्ति होती है।";
+                }
+                state.places[idx].importance = text;
+                const ta = document.querySelector('.place-imp-input[data-place-idx="' + idx + '"]');
+                if (ta) ta.value = text;
+                invalidateExportCache();
+                showToast("✅ " + pName + " की जानकारी भर दी गई!");
+            } catch (err) {
+                showToast("त्रुटि: " + err.message, true);
+            } finally {
+                if (btnEl) {
+                    btnEl.disabled = false;
+                    btnEl.textContent = oldTxt || "✨ स्वतः जानकारी लिखें";
+                }
+            }
+        }
+
+        async function autoFillAllPlaces() {
+            const box = $("ai-status-box");
+            const valid = state.places.map(function (p, i) { return safeTrim(p.name) ? i : -1; }).filter(function (i) { return i >= 0; });
+            if (valid.length === 0) {
+                showToast("कृपया पहले कम से कम एक मंदिर का नाम लिखें।", true);
+                return;
+            }
+            if (box) {
+                box.className = "info-banner warn";
+                box.textContent = "⏳ सभी स्थलों की जानकारी भरी जा रही है...";
+            }
+            for (let k = 0; k < valid.length; k++) {
+                await autoFillSinglePlace(valid[k], null);
+            }
+            if (box) {
+                box.className = "info-banner ok";
+                box.textContent = "✅ सभी स्थलों की जानकारी सफलतापूर्वक भर दी गई।";
+            }
+        }
+
+        /* =========================================================
+           ७. HTML5 CANVAS 2D पोस्टर इंजन (जीरो खाली बॉक्स)
+           ========================================================= */
+        function ensureFontsWithTimeout(fontName) {
+            if (!document.fonts || !document.fonts.load) return Promise.resolve();
+            const list = [
+                '700 40px "' + (fontName || "Yatra One") + '"',
+                '800 24px "Noto Sans Devanagari"'
+            ];
+            const pAll = Promise.all(list.map(function (f) { return document.fonts.load(f).catch(function () {}); }));
+            const pTimeout = new Promise(function (resolve) { setTimeout(resolve, 1800); });
+            return Promise.race([pAll, pTimeout]).catch(function () {});
+        }
+
+        function roundRectPath(ctx, x, y, w, h, r) {
+            const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+            ctx.beginPath();
+            ctx.moveTo(x + rr, y);
+            ctx.lineTo(x + w - rr, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+            ctx.lineTo(x + w, y + h - rr);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+            ctx.lineTo(x + rr, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+            ctx.lineTo(x, y + rr);
+            ctx.quadraticCurveTo(x, y, x + rr, y);
+            ctx.closePath();
+        }
+
+        function wrapLines(ctx, text, maxW) {
+            const out = [];
+            String(text || "").split(/\r?\n/).forEach(function (para) {
+                const t = para.trim();
+                if (!t) return;
+                const words = t.split(/\s+/);
+                let line = "";
+                words.forEach(function (w) {
+                    const test = line ? (line + " " + w) : w;
+                    if (ctx.measureText(test).width > maxW && line) {
+                        out.push(line);
+                        line = w;
+                    } else {
+                        line = test;
+                    }
+                });
+                if (line) out.push(line);
+            });
+            return out;
+        }
+
+        function drawCornerLotus(ctx, cx, cy, r, color) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.fillStyle = color;
+            for (let i = 0; i < 6; i++) {
+                ctx.save();
+                ctx.rotate((Math.PI / 3) * i);
+                ctx.beginPath();
+                ctx.ellipse(0, -r * 0.54, r * 0.24, r * 0.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+            ctx.fillStyle = "#fff8dc";
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawSubtleMandala(ctx, cx, cy, maxR, color) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.4;
+            for (let i = 0; i < 16; i++) {
+                ctx.save();
+                ctx.rotate((Math.PI / 8) * i);
+                ctx.beginPath();
+                ctx.ellipse(0, -maxR * 0.52, maxR * 0.14, maxR * 0.4, 0, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            }
+            ctx.beginPath();
+            ctx.arc(0, 0, maxR * 0.22, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(0, 0, maxR * 0.92, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawVectorPin(ctx, cx, cy, r, color) {
+            ctx.save();
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(cx, cy - r * 0.28, r * 0.62, Math.PI, 0, false);
+            ctx.quadraticCurveTo(cx + r * 0.62, cy + r * 0.45, cx, cy + r * 0.96);
+            ctx.quadraticCurveTo(cx - r * 0.62, cy + r * 0.45, cx - r * 0.62, cy - r * 0.28);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.arc(cx, cy - r * 0.28, r * 0.25, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawVectorPhone(ctx, cx, cy, r, color) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(-0.45);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = Math.max(1.8, r * 0.34);
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 0.72, -Math.PI * 0.35, Math.PI * 0.35, false);
+            ctx.stroke();
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(r * 0.46, -r * 0.54, r * 0.22, 0, Math.PI * 2);
+            ctx.arc(r * 0.46, r * 0.54, r * 0.22, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawPosterShell(ctx, W, H, theme) {
+            const g = ctx.createLinearGradient(0, 0, 0, H);
+            g.addColorStop(0, theme.bgStart);
+            g.addColorStop(1, theme.bgEnd);
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.strokeStyle = theme.outerBorder;
+            ctx.lineWidth = 10;
+            ctx.strokeRect(12, 12, W - 24, H - 24);
+
+            ctx.strokeStyle = theme.gold;
+            ctx.lineWidth = 4;
+            ctx.strokeRect(24, 24, W - 48, H - 48);
+
+            drawCornerLotus(ctx, 32, 32, 17, theme.gold);
+            drawCornerLotus(ctx, W - 32, 32, 17, theme.gold);
+            drawCornerLotus(ctx, 32, H - 32, 17, theme.gold);
+            drawCornerLotus(ctx, W - 32, H - 32, 17, theme.gold);
+        }
+
+        function drawPosterFooter(ctx, W, y, theme, sc, pageBadge) {
+            ctx.save();
+            ctx.font = "800 " + Math.round(28 * sc) + "px 'Tiro Devanagari Hindi', 'Noto Sans Devanagari', serif";
+            ctx.fillStyle = theme.heading;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("॥ शुभं भवतु ॥", W / 2, y + Math.round(20 * sc));
+            if (pageBadge) {
+                const bw = Math.round(134 * sc);
+                const bh = Math.round(32 * sc);
+                roundRectPath(ctx, W - bw - 40, y + Math.round(4 * sc), bw, bh, 12);
+                ctx.fillStyle = theme.badgeBg;
+                ctx.fill();
+                ctx.font = "800 " + Math.round(18 * sc) + "px 'Noto Sans Devanagari', sans-serif";
+                ctx.fillStyle = "#ffffff";
+                ctx.fillText(pageBadge, W - bw / 2 - 40, y + Math.round(20 * sc));
+            }
+            ctx.restore();
+        }
+
+        function hasContactContent(c) {
+            if (!c || c.show === false) return false;
+            return Boolean(safeTrim(c.org) || safeTrim(c.address) || safeTrim(c.c1Name) || safeTrim(c.c1Phone) || safeTrim(c.c2Name) || safeTrim(c.c2Phone) || safeTrim(c.services));
+        }
+
+        function buildContentBlocks(data, imgs) {
+            const blocks = [];
+            if (imgs.topBanner) blocks.push({ type: "topBanner", img: imgs.topBanner });
+
+            blocks.push({
+                type: "hero",
+                title: safeTrim(data.title) || DEFAULTS.title,
+                mantra: safeTrim(data.mantra) || DEFAULTS.mantra,
+                dateText: formatHindiDate(data.date)
+            });
+
+            const stops = (data.stops || []).map(safeTrim).filter(Boolean);
+            if (stops.length > 0) blocks.push({ type: "route", stops: stops });
+
+            const cap = safeTrim(data.caption);
+            if (cap) blocks.push({ type: "caption", text: cap });
+
+            const validPlaces = (data.places || []).filter(function (p) { return safeTrim(p.name) || safeTrim(p.importance); });
+            if (validPlaces.length > 0) {
+                blocks.push({ type: "placesHeading" });
+                validPlaces.forEach(function (p, i) {
+                    blocks.push({ type: "place", index: i + 1, name: safeTrim(p.name), importance: safeTrim(p.importance) });
+                });
+            }
+
+            const hasPhoto = Boolean(imgs.mainPhoto);
+            const authorName = safeTrim(data.authorName);
+            const hasContact = hasContactContent(data.contact);
+            if (hasPhoto || authorName || hasContact) {
+                blocks.push({
+                    type: "passportAndContact",
+                    img: imgs.mainPhoto,
+                    zoom: data.photoZoom || 100,
+                    px: data.photoX || 0,
+                    py: data.photoY || 0,
+                    authorName: authorName,
+                    contact: hasContact ? data.contact : null
+                });
+            }
+
+            if (imgs.bottomBanner) blocks.push({ type: "bottomBanner", img: imgs.bottomBanner });
+            return blocks;
+        }
+
+        function measureAndDrawBlock(ctx, b, x, y, w, theme, sc, draw, opts) {
+            const fMult = (opts.fontMult || 1.12) * sc;
+            const fw = opts.boldText ? "700" : "600";
+            const fontFam = "'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Mangal', sans-serif";
+
+            if (b.type === "topBanner" || b.type === "bottomBanner") {
+                const im = b.img;
+                if (!im) return 0;
+                const iw = im.naturalWidth || im.width || 1000;
+                const ih = im.naturalHeight || im.height || 300;
+                const h = Math.min(Math.round(w * (ih / iw)), Math.round(320 * sc));
+                if (draw) {
+                    ctx.save();
+                    roundRectPath(ctx, x, y, w, h, Math.round(14 * sc));
+                    ctx.clip();
+                    ctx.drawImage(im, x, y, w, h);
+                    ctx.restore();
+                    ctx.strokeStyle = theme.gold;
+                    ctx.lineWidth = Math.max(2, 3 * sc);
+                    roundRectPath(ctx, x, y, w, h, Math.round(14 * sc));
+                    ctx.stroke();
+                }
+                return h;
+            }
+
+            if (b.type === "hero") {
+                const tFs = Math.round(34 * fMult);
+                ctx.font = "800 " + tFs + "px 'Yatra One', 'Tiro Devanagari Hindi', " + fontFam;
+                const tLines = wrapLines(ctx, b.title, w - 36 * sc);
+                const mFs = Math.round(25 * fMult);
+                const dFs = Math.round(21 * fMult);
+                const h = Math.round(22 * sc) + tLines.length * Math.round(tFs * 1.26) + Math.round(mFs * 1.45) + (b.dateText ? Math.round(dFs * 1.7) : 0) + Math.round(20 * sc);
+                if (draw) {
+                    const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+                    grad.addColorStop(0, theme.heroStart);
+                    grad.addColorStop(1, theme.heroEnd);
+                    roundRectPath(ctx, x, y, w, h, Math.round(18 * sc));
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+                    ctx.strokeStyle = theme.gold;
+                    ctx.lineWidth = Math.max(2, 4 * sc);
+                    ctx.stroke();
+
+                    let cy = y + Math.round(22 * sc);
+                    ctx.fillStyle = "#ffffff";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "top";
+                    ctx.font = "800 " + tFs + "px 'Yatra One', 'Tiro Devanagari Hindi', " + fontFam;
+                    tLines.forEach(function (ln) {
+                        ctx.fillText(ln, x + w / 2, cy);
+                        cy += Math.round(tFs * 1.26);
+                    });
+                    cy += Math.round(5 * sc);
+                    ctx.font = "800 " + mFs + "px 'Tiro Devanagari Hindi', " + fontFam;
+                    ctx.fillStyle = "#fde68a";
+                    ctx.fillText(b.mantra, x + w / 2, cy);
+                    cy += Math.round(mFs * 1.45);
+                    if (b.dateText) {
+                        const dw = Math.round(290 * fMult);
+                        const dh = Math.round(dFs * 1.55);
+                        roundRectPath(ctx, x + (w - dw) / 2, cy, dw, dh, dh / 2);
+                        ctx.fillStyle = "rgba(255,255,255,0.2)";
+                        ctx.fill();
+                        ctx.font = "800 " + dFs + "px " + fontFam;
+                        ctx.fillStyle = "#ffffff";
+                        ctx.textBaseline = "middle";
+                        ctx.fillText("यात्रा दिनांक: " + b.dateText, x + w / 2, cy + dh / 2);
+                    }
+                }
+                return h;
+            }
+
+            if (b.type === "route") {
+                const routeStr = b.stops.join("  ➔  ");
+                const fs = Math.round(23 * fMult);
+                ctx.font = "800 " + fs + "px " + fontFam;
+                const lines = wrapLines(ctx, routeStr, w - 36 * sc);
+                const h = Math.round(40 * sc) + lines.length * Math.round(fs * 1.38) + Math.round(14 * sc);
+                if (draw) {
+                    roundRectPath(ctx, x, y, w, h, Math.round(14 * sc));
+                    ctx.fillStyle = "#fffbeb";
+                    ctx.fill();
+                    ctx.strokeStyle = theme.gold;
+                    ctx.lineWidth = Math.max(2, 3 * sc);
+                    ctx.stroke();
+
+                    ctx.fillStyle = theme.heading;
+                    ctx.font = "800 " + Math.round(19 * fMult) + "px " + fontFam;
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "top";
+                    ctx.fillText("🚩 यात्रा मार्ग", x + w / 2, y + Math.round(10 * sc));
+
+                    ctx.fillStyle = theme.text;
+                    ctx.font = "800 " + fs + "px " + fontFam;
+                    let cy = y + Math.round(37 * sc);
+                    lines.forEach(function (ln) {
+                        ctx.fillText(ln, x + w / 2, cy);
+                        cy += Math.round(fs * 1.38);
+                    });
+                }
+                return h;
+            }
+
+            if (b.type === "caption") {
+                const fs = Math.round(22 * fMult);
+                ctx.font = fw + " " + fs + "px " + fontFam;
+                const lines = wrapLines(ctx, b.text, w - 36 * sc);
+                const h = Math.round(20 * sc) + lines.length * Math.round(fs * 1.42) + Math.round(16 * sc);
+                if (draw) {
+                    roundRectPath(ctx, x, y, w, h, Math.round(14 * sc));
+                    ctx.fillStyle = theme.cardBg;
+                    ctx.fill();
+                    ctx.strokeStyle = theme.cardBorder;
+                    ctx.lineWidth = Math.max(1.5, 2.5 * sc);
+                    ctx.stroke();
+
+                    ctx.fillStyle = theme.text;
+                    ctx.font = fw + " " + fs + "px " + fontFam;
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "top";
+                    let cy = y + Math.round(15 * sc);
+                    lines.forEach(function (ln) {
+                        ctx.fillText(ln, x + w / 2, cy);
+                        cy += Math.round(fs * 1.42);
+                    });
+                }
+                return h;
+            }
+
+            if (b.type === "placesHeading") {
+                const h = Math.round(44 * fMult);
+                if (draw) {
+                    roundRectPath(ctx, x, y, w, h, Math.round(12 * sc));
+                    ctx.fillStyle = theme.badgeBg;
+                    ctx.fill();
+                    ctx.fillStyle = "#ffffff";
+                    ctx.font = "800 " + Math.round(23 * fMult) + "px " + fontFam;
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    ctx.fillText("🛕 आज के दर्शन स्थल एवं महत्व", x + w / 2, y + h / 2);
+                }
+                return h;
+            }
+
+            if (b.type === "place") {
+                const nFs = Math.round(25 * fMult);
+                const bFs = Math.round(21 * fMult);
+                const badgeR = Math.round(16 * fMult);
+                ctx.font = "800 " + nFs + "px " + fontFam;
+                const nLines = b.name ? wrapLines(ctx, b.name, w - Math.round(70 * sc)) : [];
+                ctx.font = fw + " " + bFs + "px " + fontFam;
+                const bLines = b.importance ? wrapLines(ctx, b.importance, w - Math.round(36 * sc)) : [];
+                const h = Math.round(18 * sc) + nLines.length * Math.round(nFs * 1.32) + (bLines.length > 0 ? Math.round(8 * sc) + bLines.length * Math.round(bFs * 1.42) : 0) + Math.round(16 * sc);
+                if (draw) {
+                    roundRectPath(ctx, x, y, w, h, Math.round(14 * sc));
+                    ctx.fillStyle = theme.cardBg;
+                    ctx.fill();
+                    ctx.strokeStyle = theme.cardBorder;
+                    ctx.lineWidth = Math.max(1.5, 2.5 * sc);
+                    ctx.stroke();
+
+                    let cy = y + Math.round(14 * sc);
+                    if (nLines.length > 0) {
+                        const bcx = x + Math.round(18 * sc) + badgeR;
+                        const bcy = cy + badgeR;
+                        ctx.fillStyle = theme.badgeBg;
+                        ctx.beginPath();
+                        ctx.arc(bcx, bcy, badgeR, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.fillStyle = "#ffffff";
+                        ctx.font = "800 " + Math.round(18 * fMult) + "px " + fontFam;
+                        ctx.textAlign = "center";
+                        ctx.textBaseline = "middle";
+                        ctx.fillText(toDev(b.index), bcx, bcy + 1);
+
+                        ctx.fillStyle = theme.heading;
+                        ctx.font = "800 " + nFs + "px " + fontFam;
+                        ctx.textAlign = "left";
+                        ctx.textBaseline = "top";
+                        nLines.forEach(function (ln) {
+                            ctx.fillText(ln, x + Math.round(28 * sc) + badgeR * 2, cy);
+                            cy += Math.round(nFs * 1.32);
+                        });
+                    }
+                    if (bLines.length > 0) {
+                        cy += Math.round(6 * sc);
+                        ctx.fillStyle = theme.text;
+                        ctx.font = fw + " " + bFs + "px " + fontFam;
+                        ctx.textAlign = "left";
+                        ctx.textBaseline = "top";
+                        bLines.forEach(function (ln) {
+                            ctx.fillText(ln, x + Math.round(18 * sc), cy);
+                            cy += Math.round(bFs * 1.42);
+                        });
+                    }
+                }
+                return h;
+            }
+
+            if (b.type === "passportAndContact") {
+                const hasPhoto = Boolean(b.img);
+                const hasAuthor = Boolean(b.authorName);
+                const hasContact = Boolean(b.contact);
+                const pW = hasPhoto ? Math.round(245 * sc) : 0;
+                const pH = hasPhoto ? Math.round(315 * sc) : 0;
+                const gapX = (hasPhoto && hasContact) ? Math.round(22 * sc) : 0;
+
+                let leftH = hasPhoto ? pH : 0;
+                let authLines = [];
+                const authFs = Math.round(19 * fMult);
+                if (hasAuthor) {
+                    ctx.font = "800 " + authFs + "px " + fontFam;
+                    authLines = wrapLines(ctx, b.authorName, Math.max(180 * sc, pW - 8 * sc));
+                    leftH += Math.round(10 * sc) + authLines.length * Math.round(authFs * 1.32) + Math.round(12 * sc);
+                }
+
+                const rightW = hasPhoto ? (w - pW - gapX) : w;
+                const minCardH = hasContact ? Math.max(Math.round(340 * sc), leftH) : 0;
+                const totalH = Math.max(leftH, minCardH);
+                if (totalH <= 0) return 0;
+
+                if (draw) {
+                    /* बाईं ओर पासपोर्ट चित्र */
+                    if (hasPhoto) {
+                        const px = hasContact ? x : (x + (w - pW) / 2);
+                        const py = y + Math.max(0, Math.round((totalH - leftH) / 2));
+                        roundRectPath(ctx, px - 5, py - 5, pW + 10, pH + 10, 14);
+                        ctx.fillStyle = "#ffffff";
+                        ctx.fill();
+                        ctx.strokeStyle = theme.gold;
+                        ctx.lineWidth = Math.max(2, 4 * sc);
+                        ctx.stroke();
+
+                        ctx.save();
+                        roundRectPath(ctx, px, py, pW, pH, 10);
+                        ctx.clip();
+                        const im = b.img;
+                        const iw = im.naturalWidth || im.width;
+                        const ih = im.naturalHeight || im.height;
+                        const baseScale = Math.max(pW / iw, pH / ih);
+                        const zoom = (b.zoom || 100) / 100;
+                        const dw = iw * baseScale * zoom;
+                        const dh = ih * baseScale * zoom;
+                        const maxOx = Math.max(0, (dw - pW) / 2);
+                        const maxOy = Math.max(0, (dh - pH) / 2);
+                        const ox = ((b.px || 0) / 100) * maxOx;
+                        const oy = ((b.py || 0) / 100) * maxOy;
+                        ctx.drawImage(im, px + (pW - dw) / 2 + ox, py + (pH - dh) / 2 + oy, dw, dh);
+                        ctx.restore();
+
+                        if (hasAuthor && authLines.length > 0) {
+                            const ay = py + pH + Math.round(10 * sc);
+                            const ah = authLines.length * Math.round(authFs * 1.32) + Math.round(12 * sc);
+                            roundRectPath(ctx, px, ay, pW, ah, 10);
+                            ctx.fillStyle = theme.badgeBg;
+                            ctx.fill();
+                            ctx.fillStyle = "#ffffff";
+                            ctx.font = "800 " + authFs + "px " + fontFam;
+                            ctx.textAlign = "center";
+                            ctx.textBaseline = "top";
+                            let ty = ay + Math.round(6 * sc);
+                            authLines.forEach(function (ln) {
+                                ctx.fillText(ln, px + pW / 2, ty);
+                                ty += Math.round(authFs * 1.32);
+                            });
+                        }
+                    } else if (hasAuthor && authLines.length > 0) {
+                        const ah = authLines.length * Math.round(authFs * 1.32) + Math.round(12 * sc);
+                        const aw = hasContact ? Math.round(245 * sc) : w;
+                        roundRectPath(ctx, x, y, aw, ah, 10);
+                        ctx.fillStyle = theme.badgeBg;
+                        ctx.fill();
+                        ctx.fillStyle = "#ffffff";
+                        ctx.font = "800 " + authFs + "px " + fontFam;
+                        ctx.textAlign = "center";
+                        ctx.textBaseline = "top";
+                        let ty = y + Math.round(6 * sc);
+                        authLines.forEach(function (ln) {
+                            ctx.fillText(ln, x + aw / 2, ty);
+                            ty += Math.round(authFs * 1.32);
+                        });
+                    }
+
+                    /* दाईं ओर राजसी रंगीन संपर्क कार्ड */
+                    if (hasContact) {
+                        const c = b.contact;
+                        const rx = hasPhoto ? (x + pW + gapX) : x;
+                        const ry = y;
+                        const rh = totalH;
+                        const cx = rx + rightW / 2;
+                        const titleFontFam = "'" + (c.titleFont || "Yatra One") + "', 'Tiro Devanagari Hindi', " + fontFam;
+
+                        ctx.save();
+                        roundRectPath(ctx, rx, ry, rightW, rh, Math.round(18 * sc));
+                        const cg = ctx.createLinearGradient(rx, ry, rx + rightW, ry + rh);
+                        cg.addColorStop(0, "#fffdf7");
+                        cg.addColorStop(0.5, theme.contactStart);
+                        cg.addColorStop(1, theme.contactEnd);
+                        ctx.fillStyle = cg;
+                        ctx.fill();
+                        ctx.clip();
+                        drawSubtleMandala(ctx, cx, ry + rh * 0.56, Math.min(rightW, rh) * 0.42, "rgba(200, 138, 30, 0.14)");
+                        ctx.restore();
+
+                        roundRectPath(ctx, rx, ry, rightW, rh, Math.round(18 * sc));
+                        ctx.strokeStyle = theme.outerBorder;
+                        ctx.lineWidth = Math.max(2, 4 * sc);
+                        ctx.stroke();
+
+                        roundRectPath(ctx, rx + Math.round(6 * sc), ry + Math.round(6 * sc), rightW - Math.round(12 * sc), rh - Math.round(12 * sc), Math.round(13 * sc));
+                        ctx.strokeStyle = theme.gold;
+                        ctx.lineWidth = Math.max(1.5, 2.2 * sc);
+                        ctx.stroke();
+
+                        const cr = Math.round(8 * sc);
+                        drawCornerLotus(ctx, rx + Math.round(11 * sc), ry + Math.round(11 * sc), cr, theme.gold);
+                        drawCornerLotus(ctx, rx + rightW - Math.round(11 * sc), ry + Math.round(11 * sc), cr, theme.gold);
+                        drawCornerLotus(ctx, rx + Math.round(11 * sc), ry + rh - Math.round(11 * sc), cr, theme.gold);
+                        drawCornerLotus(ctx, rx + rightW - Math.round(11 * sc), ry + rh - Math.round(11 * sc), cr, theme.gold);
+
+                        const innerPad = Math.round(16 * sc);
+                        const innerW = rightW - innerPad * 2;
+                        const parts = [];
+                        const orgText = safeTrim(c.org);
+                        const addrText = safeTrim(c.address);
+                        const hasC1 = Boolean(safeTrim(c.c1Name) || safeTrim(c.c1Phone));
+                        const hasC2 = Boolean(safeTrim(c.c2Name) || safeTrim(c.c2Phone));
+                        const srvText = safeTrim(c.services);
+
+                        if (orgText) parts.push({ k: "title", h: Math.round(66 * sc) });
+                        if (addrText) parts.push({ k: "addr", h: Math.round(35 * sc) });
+                        if (hasC1) parts.push({ k: "c1", h: Math.round(50 * sc) });
+                        if (hasC2) parts.push({ k: "c2", h: Math.round(50 * sc) });
+
+                        let srvLines = [];
+                        const srvFs = Math.round(17.5 * fMult);
+                        if (srvText) {
+                            ctx.font = "800 " + srvFs + "px " + fontFam;
+                            srvLines = wrapLines(ctx, srvText, innerW - Math.round(24 * sc)).slice(0, 3);
+                            parts.push({ k: "srv", h: Math.round(26 * sc) + srvLines.length * Math.round(srvFs * 1.32) + Math.round(10 * sc) });
+                        }
+
+                        const sumH = parts.reduce(function (acc, p) { return acc + p.h; }, 0);
+                        const padTop = Math.round(14 * sc);
+                        const freeH = Math.max(0, rh - padTop * 2 - sumH);
+                        const step = parts.length > 1 ? Math.round(freeH / (parts.length - 1)) : 0;
+                        let cy = ry + padTop + (parts.length === 1 ? Math.round(freeH / 2) : 0);
+
+                        parts.forEach(function (part) {
+                            if (part.k === "title") {
+                                const ribX = rx + Math.round(10 * sc), ribW = rightW - Math.round(20 * sc), ribH = part.h;
+                                roundRectPath(ctx, ribX, cy, ribW, ribH, Math.round(12 * sc));
+                                const rg = ctx.createLinearGradient(ribX, cy, ribX + ribW, cy + ribH);
+                                rg.addColorStop(0, theme.heroStart);
+                                rg.addColorStop(0.5, theme.heroEnd);
+                                rg.addColorStop(1, theme.heroStart);
+                                ctx.fillStyle = rg;
+                                ctx.fill();
+                                ctx.strokeStyle = "#facc15";
+                                ctx.lineWidth = Math.max(1.5, 2.5 * sc);
+                                ctx.stroke();
+
+                                let tFs = Math.round(40 * sc);
+                                const maxTW = ribW - Math.round(50 * sc);
+                                ctx.font = "700 " + tFs + "px " + titleFontFam;
+                                while (tFs > Math.round(22 * sc) && ctx.measureText(orgText).width > maxTW) {
+                                    tFs -= 2;
+                                    ctx.font = "700 " + tFs + "px " + titleFontFam;
+                                }
+                                ctx.textAlign = "center";
+                                ctx.textBaseline = "middle";
+                                ctx.strokeStyle = "rgba(40, 10, 0, 0.55)";
+                                ctx.lineWidth = Math.max(1, 2.5 * sc);
+                                ctx.strokeText(orgText, cx, cy + ribH / 2 + 1);
+                                ctx.fillStyle = "#fff3b0";
+                                ctx.fillText(orgText, cx, cy + ribH / 2 + 1);
+
+                                const hw = Math.min(maxTW / 2, ctx.measureText(orgText).width / 2);
+                                ctx.fillStyle = "#fde047";
+                                ctx.font = "800 " + Math.round(17 * sc) + "px sans-serif";
+                                ctx.fillText("✦", cx - hw - Math.round(15 * sc), cy + ribH / 2);
+                                ctx.fillText("✦", cx + hw + Math.round(15 * sc), cy + ribH / 2);
+                            } else if (part.k === "addr") {
+                                const aFs = Math.round(19 * fMult);
+                                ctx.font = "800 " + aFs + "px " + fontFam;
+                                const pillW = Math.min(innerW, ctx.measureText(addrText).width + Math.round(44 * sc));
+                                const pillX = cx - pillW / 2;
+                                roundRectPath(ctx, pillX, cy, pillW, part.h, part.h / 2);
+                                ctx.fillStyle = "#ffffff";
+                                ctx.fill();
+                                ctx.strokeStyle = theme.gold;
+                                ctx.lineWidth = Math.max(1.5, 2 * sc);
+                                ctx.stroke();
+                                drawVectorPin(ctx, pillX + Math.round(17 * sc), cy + part.h / 2, Math.round(8.5 * sc), "#dc2626");
+                                ctx.fillStyle = theme.text;
+                                ctx.textAlign = "left";
+                                ctx.textBaseline = "middle";
+                                ctx.fillText(addrText, pillX + Math.round(30 * sc), cy + part.h / 2 + 1);
+                            } else if (part.k === "c1" || part.k === "c2") {
+                                const role = (part.k === "c1" ? (safeTrim(c.c1Role) || "व्यवस्थापक") : (safeTrim(c.c2Role) || "सम्पर्क")).replace(/:$/, "");
+                                const name = part.k === "c1" ? safeTrim(c.c1Name) : safeTrim(c.c2Name);
+                                const phone = part.k === "c1" ? safeTrim(c.c1Phone) : safeTrim(c.c2Phone);
+                                const rowX = rx + innerPad, rowW = innerW, rowH = part.h, midY = cy + rowH / 2;
+
+                                roundRectPath(ctx, rowX, cy, rowW, rowH, Math.round(11 * sc));
+                                ctx.fillStyle = "#ffffff";
+                                ctx.fill();
+                                ctx.strokeStyle = theme.gold;
+                                ctx.lineWidth = Math.max(1.2, 1.8 * sc);
+                                ctx.stroke();
+
+                                const bFs = Math.round(15 * fMult);
+                                ctx.font = "800 " + bFs + "px " + fontFam;
+                                const bW = ctx.measureText(role).width + Math.round(16 * sc);
+                                const bH = Math.round(26 * sc);
+                                roundRectPath(ctx, rowX + Math.round(7 * sc), midY - bH / 2, bW, bH, Math.round(7 * sc));
+                                ctx.fillStyle = theme.badgeBg;
+                                ctx.fill();
+                                ctx.fillStyle = "#ffffff";
+                                ctx.textAlign = "center";
+                                ctx.textBaseline = "middle";
+                                ctx.fillText(role, rowX + Math.round(7 * sc) + bW / 2, midY + 1);
+
+                                let pW2 = 0;
+                                if (phone) {
+                                    const pFs = Math.round(18 * fMult);
+                                    ctx.font = "800 " + pFs + "px " + fontFam;
+                                    pW2 = ctx.measureText(phone).width + Math.round(36 * sc);
+                                    const pH2 = Math.round(30 * sc);
+                                    const pX2 = rowX + rowW - pW2 - Math.round(7 * sc);
+                                    roundRectPath(ctx, pX2, midY - pH2 / 2, pW2, pH2, pH2 / 2);
+                                    ctx.fillStyle = theme.contactAccent;
+                                    ctx.fill();
+                                    drawVectorPhone(ctx, pX2 + Math.round(15 * sc), midY, Math.round(8 * sc), "#fef08a");
+                                    ctx.fillStyle = "#ffffff";
+                                    ctx.textAlign = "left";
+                                    ctx.textBaseline = "middle";
+                                    ctx.fillText(phone, pX2 + Math.round(27 * sc), midY + 1);
+                                }
+
+                                if (name) {
+                                    const nX = rowX + Math.round(12 * sc) + bW;
+                                    const maxNW = Math.max(70, rowW - bW - pW2 - Math.round(26 * sc));
+                                    let nFs = Math.round(20 * fMult);
+                                    ctx.font = "800 " + nFs + "px " + fontFam;
+                                    while (nFs > Math.round(14 * sc) && ctx.measureText(name).width > maxNW) {
+                                        nFs -= 1;
+                                        ctx.font = "800 " + nFs + "px " + fontFam;
+                                    }
+                                    ctx.fillStyle = theme.text;
+                                    ctx.textAlign = "left";
+                                    ctx.textBaseline = "middle";
+                                    ctx.fillText(name, nX, midY + 1);
+                                }
+                            } else if (part.k === "srv") {
+                                const sX = rx + Math.round(10 * sc), sW = rightW - Math.round(20 * sc), sH = part.h;
+                                roundRectPath(ctx, sX, cy, sW, sH, Math.round(11 * sc));
+                                ctx.fillStyle = "rgba(142, 27, 27, 0.09)";
+                                ctx.fill();
+                                ctx.strokeStyle = theme.gold;
+                                ctx.lineWidth = Math.max(1.2, 2 * sc);
+                                ctx.stroke();
+
+                                ctx.fillStyle = theme.contactAccent;
+                                ctx.font = "800 " + Math.round(15 * fMult) + "px " + fontFam;
+                                ctx.textAlign = "center";
+                                ctx.textBaseline = "top";
+                                ctx.fillText("✦ प्रमुख सेवाएँ ✦", cx, cy + Math.round(5 * sc));
+
+                                ctx.fillStyle = theme.text;
+                                ctx.font = "800 " + srvFs + "px " + fontFam;
+                                let sy = cy + Math.round(24 * sc);
+                                srvLines.forEach(function (ln) {
+                                    ctx.fillText(ln, cx, sy);
+                                    sy += Math.round(srvFs * 1.32);
+                                });
+                            }
+                            cy += part.h + step;
+                        });
+                    }
+                }
+                return totalH;
+            }
+            return 0;
+        }
+
+        function buildTargetCardCanvas(data, imgs, W, H) {
+            const PAD_X = 44, CONTENT_W = W - PAD_X * 2, TOP_PAD = 50, FOOTER_H = 66;
+            const AVAIL_H = H - TOP_PAD - FOOTER_H - 16;
+            const theme = THEMES[data.theme] || THEMES.saffron;
+            const blocks = buildContentBlocks(data, imgs);
+            const opts = { fontMult: FONT_SCALE_MAP[data.fontSize] || 1.12, boldText: data.boldText !== false };
+
+            const mCanvas = document.createElement("canvas");
+            mCanvas.width = W; mCanvas.height = 100;
+            const mCtx = mCanvas.getContext("2d");
+
+            let bestScale = 0.56, fits = false;
+            for (let s = 1.0; s >= 0.56; s -= 0.03) {
+                const gap = Math.round(14 * s);
+                let totalH = 0;
+                blocks.forEach(function (b, i) {
+                    const bh = measureAndDrawBlock(mCtx, b, PAD_X, 0, CONTENT_W, theme, s, false, opts);
+                    if (bh > 0) totalH += bh + (i < blocks.length - 1 ? gap : 0);
+                });
+                if (totalH <= AVAIL_H) { bestScale = s; fits = true; break; }
+            }
+
+            const canvas = document.createElement("canvas");
+            canvas.width = W; canvas.height = H;
+            const ctx = canvas.getContext("2d");
+            drawPosterShell(ctx, W, H, theme);
+
+            let cy = TOP_PAD;
+            const gap = Math.round(14 * bestScale);
+            blocks.forEach(function (b) {
+                if (cy >= H - FOOTER_H) return;
+                const bh = measureAndDrawBlock(ctx, b, PAD_X, cy, CONTENT_W, theme, bestScale, true, opts);
+                if (bh > 0) cy += bh + gap;
+            });
+            drawPosterFooter(ctx, W, H - 62, theme, bestScale, "");
+            return { canvas: canvas, tooLong: !fits || bestScale < 0.72, pages: 1 };
+        }
+
+        function buildAutoSingleCanvas(data, imgs) {
+            const W = 1080, PAD_X = 44, CONTENT_W = W - PAD_X * 2, TOP_PAD = 54, FOOTER_H = 82, gap = 18;
+            const theme = THEMES[data.theme] || THEMES.saffron;
+            const blocks = buildContentBlocks(data, imgs);
+            const opts = { fontMult: FONT_SCALE_MAP[data.fontSize] || 1.12, boldText: data.boldText !== false };
+
+            const mCanvas = document.createElement("canvas");
+            mCanvas.width = W; mCanvas.height = 100;
+            const mCtx = mCanvas.getContext("2d");
+
+            let totalH = TOP_PAD;
+            blocks.forEach(function (b, i) {
+                const bh = measureAndDrawBlock(mCtx, b, PAD_X, 0, CONTENT_W, theme, 1.0, false, opts);
+                if (bh > 0) totalH += bh + (i < blocks.length - 1 ? gap : 0);
+            });
+            const H = Math.min(6000, Math.max(1200, totalH + FOOTER_H));
+
+            const canvas = document.createElement("canvas");
+            canvas.width = W; canvas.height = H;
+            const ctx = canvas.getContext("2d");
+            drawPosterShell(ctx, W, H, theme);
+
+            let cy = TOP_PAD;
+            blocks.forEach(function (b) {
+                const bh = measureAndDrawBlock(ctx, b, PAD_X, cy, CONTENT_W, theme, 1.0, true, opts);
+                if (bh > 0) cy += bh + gap;
+            });
+            drawPosterFooter(ctx, W, H - 64, theme, 1.0, "");
+            return { canvas: canvas, tooLong: false, pages: 1 };
+        }
+
+        function buildSideBySideCanvas(data, imgs) {
+            const theme = THEMES[data.theme] || THEMES.saffron;
+            const blocks = buildContentBlocks(data, imgs);
+            const opts = { fontMult: FONT_SCALE_MAP[data.fontSize] || 1.12, boldText: data.boldText !== false };
+            const panelW = 890, gapX = 36, outerPad = 22, totalW = 1860;
+            const pPadX = 28, contentW = panelW - pPadX * 2, topPad = 48, footerH = 74, gap = 16;
+
+            const leftBlocks = [], rightBlocks = [];
+            const placeBlocks = blocks.filter(function (b) { return b.type === "place"; });
+            const halfPlaces = Math.ceil(placeBlocks.length / 2);
+            let pCount = 0;
+
+            blocks.forEach(function (b) {
+                if (b.type === "topBanner" || b.type === "hero" || b.type === "route" || b.type === "caption" || b.type === "placesHeading") {
+                    leftBlocks.push(b);
+                } else if (b.type === "place") {
+                    if (pCount < halfPlaces) leftBlocks.push(b);
+                    else rightBlocks.push(b);
+                    pCount++;
+                } else {
+                    rightBlocks.push(b);
+                }
+            });
+
+            const mCanvas = document.createElement("canvas");
+            mCanvas.width = panelW; mCanvas.height = 100;
+            const mCtx = mCanvas.getContext("2d");
+            const s = 0.84;
+
+            function measureList(list) {
+                let h = topPad;
+                list.forEach(function (b, i) {
+                    const bh = measureAndDrawBlock(mCtx, b, pPadX, 0, contentW, theme, s, false, opts);
+                    if (bh > 0) h += bh + (i < list.length - 1 ? gap : 0);
+                });
+                return h + footerH;
+            }
+
+            const panelH = Math.max(1280, Math.min(2200, Math.max(measureList(leftBlocks), measureList(rightBlocks))));
+            const combined = document.createElement("canvas");
+            combined.width = totalW;
+            combined.height = outerPad * 2 + panelH;
+            const cCtx = combined.getContext("2d");
+            cCtx.fillStyle = theme.bgEnd;
+            cCtx.fillRect(0, 0, combined.width, combined.height);
+
+            function drawPanel(list, dx, badge) {
+                const pc = document.createElement("canvas");
+                pc.width = panelW; pc.height = panelH;
+                const pCtx = pc.getContext("2d");
+                drawPosterShell(pCtx, panelW, panelH, theme);
+                let cy = topPad;
+                list.forEach(function (b) {
+                    const bh = measureAndDrawBlock(pCtx, b, pPadX, cy, contentW, theme, s, true, opts);
+                    if (bh > 0) cy += bh + gap;
+                });
+                drawPosterFooter(pCtx, panelW, panelH - 58, theme, 0.82, badge);
+                cCtx.drawImage(pc, dx, outerPad, panelW, panelH);
+            }
+
+            drawPanel(leftBlocks, outerPad, "पृष्ठ १ / २");
+            drawPanel(rightBlocks, outerPad + panelW + gapX, "पृष्ठ २ / २");
+
+            const divX = outerPad + panelW + gapX / 2;
+            cCtx.strokeStyle = theme.gold;
+            cCtx.lineWidth = 4;
+            cCtx.beginPath();
+            cCtx.moveTo(divX, outerPad + 24);
+            cCtx.lineTo(divX, outerPad + panelH - 24);
+            cCtx.stroke();
+
+            return { canvas: combined, tooLong: false, pages: 2 };
+        }
+
+        function buildLogicalPages(data, imgs) {
+            const W = 1080, H = 1920, PAD_X = 44, CONTENT_W = W - PAD_X * 2, TOP_PAD = 52, MAX_Y = H - 94, gap = 16;
+            const theme = THEMES[data.theme] || THEMES.saffron;
+            const blocks = buildContentBlocks(data, imgs);
+            const opts = { fontMult: FONT_SCALE_MAP[data.fontSize] || 1.12, boldText: data.boldText !== false };
+
+            const mCanvas = document.createElement("canvas");
+            mCanvas.width = W; mCanvas.height = 100;
+            const mCtx = mCanvas.getContext("2d");
+
+            const pages = [];
+            let cur = [], curY = TOP_PAD;
+            blocks.forEach(function (b) {
+                const bh = measureAndDrawBlock(mCtx, b, PAD_X, 0, CONTENT_W, theme, 0.92, false, opts);
+                if (bh <= 0) return;
+                if (cur.length > 0 && curY + bh > MAX_Y) {
+                    pages.push(cur);
+                    cur = [b];
+                    curY = TOP_PAD + bh + gap;
+                } else {
+                    cur.push(b);
+                    curY += bh + gap;
+                }
+            });
+            if (cur.length > 0) pages.push(cur);
+
+            return pages.map(function (list, idx) {
+                const pc = document.createElement("canvas");
+                pc.width = W; pc.height = H;
+                const pCtx = pc.getContext("2d");
+                drawPosterShell(pCtx, W, H, theme);
+                let cy = TOP_PAD;
+                list.forEach(function (b) {
+                    const bh = measureAndDrawBlock(pCtx, b, PAD_X, cy, CONTENT_W, theme, 0.92, true, opts);
+                    if (bh > 0) cy += bh + gap;
+                });
+                const badge = pages.length > 1 ? ("पृष्ठ " + toDev(idx + 1) + " / " + toDev(pages.length)) : "";
+                drawPosterFooter(pCtx, W, H - 68, theme, 0.92, badge);
+                return pc;
+            });
+        }
+
+        /* सुरक्षित स्केल, PNG Blob एवं शुद्ध ऑफ़लाइन PDF 1.4 */
+        function scaleCanvasSafe(src, reqScale) {
+            const tries = reqScale > 1 ? [reqScale, 1.5, 1.25, 1.0] : [1.0];
+            for (let i = 0; i < tries.length; i++) {
+                const s = tries[i];
+                const tw = Math.round(src.width * s), th = Math.round(src.height * s);
+                if (tw * th > 16777216 && s > 1.0) continue;
+                try {
+                    const out = document.createElement("canvas");
+                    out.width = tw; out.height = th;
+                    const ctx = out.getContext("2d");
+                    if (!ctx) continue;
+                    ctx.drawImage(src, 0, 0, tw, th);
+                    return out;
+                } catch (e) {}
+            }
+            return src;
+        }
+
+        function dataUrlToBlob(dataUrl) {
+            const parts = dataUrl.split(",");
+            const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
+            const bin = atob(parts[1]);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            return new Blob([arr], { type: mime });
+        }
+
+        function canvasToPngBlob(canvas) {
+            return new Promise(function (resolve, reject) {
+                try {
+                    if (canvas.toBlob) {
+                        canvas.toBlob(function (blob) {
+                            if (blob && blob.size > 100) resolve(blob);
+                            else resolve(dataUrlToBlob(canvas.toDataURL("image/png")));
+                        }, "image/png");
+                    } else {
+                        resolve(dataUrlToBlob(canvas.toDataURL("image/png")));
+                    }
+                } catch (e) {
+                    try { resolve(dataUrlToBlob(canvas.toDataURL("image/png"))); }
+                    catch (e2) { reject(e2); }
+                }
+            });
+        }
+
+        function blobToDataUrl(blob) {
+            return new Promise(function (resolve) {
+                try {
+                    const r = new FileReader();
+                    r.onload = function () { resolve(r.result || ""); };
+                    r.onerror = function () { resolve(""); };
+                    r.readAsDataURL(blob);
+                } catch (e) { resolve(""); }
+            });
+        }
+
+        function createOfflinePdfBlob(canvases) {
+            const enc = new TextEncoder();
+            const chunks = [];
+            let offset = 0;
+            const xref = [0];
+
+            function pushBytes(u8) { chunks.push(u8); offset += u8.length; }
+            function pushStr(s) { pushBytes(enc.encode(s)); }
+            function beginObj(num) { xref[num] = offset; pushStr(num + " 0 obj\n"); }
+
+            pushStr("%PDF-1.4\n%\xFF\xFF\xFF\xFF\n");
+            const pageNums = [];
+            let nextObj = 3;
+
+            canvases.forEach(function (cv) {
+                const jData = cv.toDataURL("image/jpeg", 0.90).split(",")[1];
+                const raw = atob(jData);
+                const bytes = new Uint8Array(raw.length);
+                for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+
+                const imgObj = nextObj++;
+                const contObj = nextObj++;
+                const pageObj = nextObj++;
+                pageNums.push(pageObj);
+
+                beginObj(imgObj);
+                pushStr("<< /Type /XObject /Subtype /Image /Width " + cv.width + " /Height " + cv.height + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + bytes.length + " >>\nstream\n");
+                pushBytes(bytes);
+                pushStr("\nendstream\nendobj\n");
+
+                const pw = 595, ph = 842;
+                const sc = Math.min((pw - 24) / cv.width, (ph - 24) / cv.height);
+                const dw = (cv.width * sc).toFixed(2), dh = (cv.height * sc).toFixed(2);
+                const dx = ((pw - parseFloat(dw)) / 2).toFixed(2), dy = ((ph - parseFloat(dh)) / 2).toFixed(2);
+                const cBytes = enc.encode("q\n" + dw + " 0 0 " + dh + " " + dx + " " + dy + " cm\n/Im0 Do\nQ\n");
+
+                beginObj(contObj);
+                pushStr("<< /Length " + cBytes.length + " >>\nstream\n");
+                pushBytes(cBytes);
+                pushStr("endstream\nendobj\n");
+
+                beginObj(pageObj);
+                pushStr("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 " + imgObj + " 0 R >> >> /Contents " + contObj + " 0 R >>\nendobj\n");
+            });
+
+            beginObj(1);
+            pushStr("<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+            beginObj(2);
+            pushStr("<< /Type /Pages /Kids [" + pageNums.map(function (n) { return n + " 0 R"; }).join(" ") + "] /Count " + pageNums.length + " >>\nendobj\n");
+
+            const xrefStart = offset;
+            pushStr("xref\n0 " + nextObj + "\n");
+            pushStr("0000000000 65535 f \n");
+            for (let i = 1; i < nextObj; i++) {
+                pushStr(String(xref[i] || 0).padStart(10, "0") + " 00000 n \n");
+            }
+            pushStr("trailer\n<< /Size " + nextObj + " /Root 1 0 R >>\nstartxref\n" + xrefStart + "\n%%EOF\n");
+            return new Blob(chunks, { type: "application/pdf" });
+        }
+
+        /* =========================================================
+           ८. पोस्टर रेंडर, सीधे डाउनलोड एवं फ़ुलस्क्रीन मोडल
+           ========================================================= */
+        async function loadAllStateImages() {
+            const top = await loadImageObj(state.topBanner);
+            const bot = await loadImageObj(state.bottomBanner);
+            const main = await loadImageObj(state.mainPhoto);
+            return { topBanner: top, bottomBanner: bot, mainPhoto: main };
+        }
+
+        async function renderPosterAndCache() {
+            setSystemStatus("सिस्टम स्थिति: पोस्टर बन रहा है...");
+            await ensureFontsWithTimeout((state.contact && state.contact.titleFont) || "Yatra One");
+            const imgs = await loadAllStateImages();
+            const mode = state.layoutMode || "mobile_fit";
+
+            let res;
+            if (mode === "side_by_side") res = buildSideBySideCanvas(state, imgs);
+            else if (mode === "portrait_4_5") res = buildTargetCardCanvas(state, imgs, 1080, 1350);
+            else if (mode === "auto_single") res = buildAutoSingleCanvas(state, imgs);
+            else res = buildTargetCardCanvas(state, imgs, 1080, 1920);
+
+            const pCanvas = $("poster-preview-canvas");
+            if (pCanvas) {
+                pCanvas.width = res.canvas.width;
+                pCanvas.height = res.canvas.height;
+                pCanvas.getContext("2d").drawImage(res.canvas, 0, 0);
+            }
+
+            const outCanvas = scaleCanvasSafe(res.canvas, state.hdPng !== false ? 2 : 1);
+            const blob = await canvasToPngBlob(outCanvas);
+            if (cachedPngUrl) scheduleRevoke(cachedPngUrl, 90000);
+            cachedPngBlob = blob;
+            cachedPngUrl = URL.createObjectURL(blob);
+            cachedPngDataUrl = await blobToDataUrl(blob);
+
+            if ($("meta-format")) $("meta-format").textContent = FORMAT_LABELS[mode] || FORMAT_LABELS.mobile_fit;
+            if ($("meta-dims")) $("meta-dims").textContent = toDev(outCanvas.width) + " × " + toDev(outCanvas.height) + " px";
+            if ($("meta-pages")) $("meta-pages").textContent = toDev(res.pages || 1);
+            if ($("meta-size")) $("meta-size").textContent = formatBytesHindi(blob.size);
+            if ($("long-hint-box")) $("long-hint-box").classList.toggle("hidden", !res.tooLong);
+
+            setSystemStatus("सिस्टम स्थिति: सक्रिय • सभी बटन और अपलोड तैयार");
+        }
+
+        function dateStamp() {
+            return (state.date || getTodayISO()).replace(/[^0-9-]/g, "");
+        }
+
+        function triggerDirectDownload(url, filename) {
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename;
+            a.style.display = "none";
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+        }
+
+        function showFallbackCard(url, filename, labelText, isPdf) {
+            const card = $("direct-download-card");
+            const title = $("direct-card-title");
+            const anchor = $("direct-download-anchor");
+            const pdfTab = $("direct-pdf-open-tab");
+            if (!card || !anchor) return;
+            if (title) title.textContent = "✅ " + labelText;
+            anchor.href = url;
+            anchor.download = filename;
+            anchor.textContent = "⬇️ सीधे डाउनलोड करें (" + filename + ")";
+            if (pdfTab) {
+                if (isPdf) { pdfTab.href = url; pdfTab.classList.remove("hidden"); }
+                else pdfTab.classList.add("hidden");
+            }
+            card.classList.remove("hidden");
+        }
+
+        async function ensureJudwaCached() {
+            if (cachedJudwaBlob && cachedJudwaUrl) return;
+            await ensureFontsWithTimeout((state.contact && state.contact.titleFont) || "Yatra One");
+            const imgs = await loadAllStateImages();
+            const res = buildSideBySideCanvas(state, imgs);
+            const blob = await canvasToPngBlob(res.canvas);
+            cachedJudwaBlob = blob;
+            cachedJudwaUrl = URL.createObjectURL(blob);
+            cachedJudwaDataUrl = await blobToDataUrl(blob);
+        }
+
+        async function openFullscreenModal(mode) {
+            const imgEl = $("fullscreen-img"), dl = $("fullscreen-download-link");
+            const mBtn = $("btn-modal-mobile"), jBtn = $("btn-modal-judwa");
+            let src = "";
+            if (mode === "judwa") {
+                await ensureJudwaCached();
+                src = cachedJudwaDataUrl || cachedJudwaUrl;
+                dl.href = cachedJudwaUrl;
+                dl.download = "tirth_yatra_" + dateStamp() + "_judwa_prishth.png";
+                jBtn.className = "btn btn-primary btn-mini";
+                mBtn.className = "btn btn-muted btn-mini";
+            } else {
+                if (!cachedPngUrl) await renderPosterAndCache();
+                src = cachedPngDataUrl || cachedPngUrl;
+                dl.href = cachedPngUrl;
+                dl.download = "tirth_yatra_" + dateStamp() + ".png";
+                mBtn.className = "btn btn-primary btn-mini";
+                jBtn.className = "btn btn-muted btn-mini";
+            }
+            if (imgEl && src) {
+                imgEl.src = src;
+                $("fullscreen-modal").classList.remove("hidden");
+            }
+        }
+
+        /* =========================================================
+           ९. टैब स्विचिंग, संग्रह एवं बैकअप
+           ========================================================= */
+        function switchTab(tabName) {
+            ["form", "poster", "archive"].forEach(function (name) {
+                const p = $("tab-panel-" + name);
+                const b = $("tab-btn-" + name);
+                if (p) p.classList.toggle("hidden", name !== tabName);
+                if (b) b.classList.toggle("active", name === tabName);
+            });
+            if (tabName === "poster") {
+                renderPosterAndCache().catch(function (err) { showToast("त्रुटि: " + err.message, true); });
+            } else if (tabName === "archive") {
+                renderArchiveList().catch(function (err) { showToast("त्रुटि: " + err.message, true); });
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        async function saveCurrentPost() {
+            savePersistentSettings();
+            const entry = JSON.parse(JSON.stringify(state));
+            if (!entry.id) entry.id = genId();
+            state.id = entry.id;
+            await dbPutEntry(entry);
+            const all = await dbGetAllEntries();
+            if ($("archive-count")) $("archive-count").textContent = toDev(all.length);
+            showToast("✅ आज की पोस्ट संग्रह में सुरक्षित हो गई!");
+        }
+
+        async function renderArchiveList() {
+            const list = await dbGetAllEntries();
+            if ($("archive-count")) $("archive-count").textContent = toDev(list.length);
+            const box = $("archive-list-container");
+            if (!box) return;
+            box.innerHTML = "";
+            if (list.length === 0) {
+                const p = document.createElement("p");
+                p.className = "hint-text";
+                p.style.textAlign = "center";
+                p.style.padding = "12px 0";
+                p.textContent = "अभी संग्रह में कोई दिन सहेजा नहीं गया है।";
+                box.appendChild(p);
+                return;
+            }
+            list.forEach(function (item) {
+                const card = document.createElement("div");
+                card.className = "archive-item";
+
+                const cities = (item.stops || []).map(safeTrim).filter(Boolean).join(" → ") || "—";
+                const pCount = (item.places || []).filter(function (p) { return safeTrim(p.name); }).length;
+
+                const t1 = document.createElement("div");
+                t1.className = "card-title";
+                t1.style.fontSize = "13px";
+                t1.textContent = "📅 " + formatHindiDate(item.date) + " — " + (item.title || DEFAULTS.title);
+
+                const t2 = document.createElement("div");
+                t2.className = "hint-text";
+                t2.textContent = "मार्ग: " + cities + " • दर्शन स्थल: " + toDev(pCount);
+
+                const row = document.createElement("div");
+                row.className = "grid-3";
+
+                const bOpen = document.createElement("button");
+                bOpen.type = "button";
+                bOpen.className = "btn btn-primary btn-mini";
+                bOpen.setAttribute("data-action", "archive-open");
+                bOpen.setAttribute("data-id", item.id);
+                bOpen.textContent = "✏️ खोलें";
+
+                const bPoster = document.createElement("button");
+                bPoster.type = "button";
+                bPoster.className = "btn btn-blue btn-mini";
+                bPoster.setAttribute("data-action", "archive-poster");
+                bPoster.setAttribute("data-id", item.id);
+                bPoster.textContent = "🖼️ पोस्टर";
+
+                const bDel = document.createElement("button");
+                bDel.type = "button";
+                bDel.className = "btn btn-danger-soft";
+                bDel.setAttribute("data-action", "archive-del");
+                bDel.setAttribute("data-id", item.id);
+                bDel.textContent = "🗑️ हटाएँ";
+
+                row.appendChild(bOpen);
+                row.appendChild(bPoster);
+                row.appendChild(bDel);
+
+                card.appendChild(t1);
+                card.appendChild(t2);
+                card.appendChild(row);
+                box.appendChild(card);
+            });
+        }
+
+        /* =========================================================
+           १०. सुरक्षित इवेंट बाइंडिंग (स्टोरेज से पहले तुरंत सक्रिय)
+           ========================================================= */
+        function on(id, evt, fn) {
+            const el = $(id);
+            if (!el) return;
+            el.addEventListener(evt, function (e) {
+                try {
+                    const r = fn(e);
+                    if (r && typeof r.catch === "function") {
+                        r.catch(function (err) { showToast("त्रुटि: " + (err && err.message ? err.message : err), true); });
+                    }
+                } catch (err) {
+                    showToast("त्रुटि: " + (err && err.message ? err.message : err), true);
+                }
+            });
+        }
+
+        function bindAllEvents() {
+            /* टैब्स */
+            document.querySelectorAll(".tab-btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    try { switchTab(btn.getAttribute("data-tab")); }
+                    catch (err) { showToast("त्रुटि: " + err.message, true); }
+                });
+            });
+
+            /* ४ नेटिव फ़ाइल अपलोड (बैनर, मुख्य फ़ोटो, बैकअप) */
+            on("input-top-banner", "change", async function (e) {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                try {
+                    setSystemStatus("सिस्टम स्थिति: शीर्ष बैनर लोड हो रहा है...");
+                    state.topBanner = await readAndCompressImage(file, 1280, 0.88);
+                    savePersistentSettings();
+                    invalidateExportCache();
+                    refreshUploadPreviews();
+                    showToast("✅ शीर्ष बैनर अपलोड सफल!");
+                } finally {
+                    e.target.value = "";
+                    setSystemStatus("सिस्टम स्थिति: सक्रिय • सभी बटन और अपलोड तैयार");
+                }
+            });
+
+            on("btn-remove-top-banner", "click", function () {
+                state.topBanner = "";
+                savePersistentSettings();
+                invalidateExportCache();
+                refreshUploadPreviews();
+                showToast("शीर्ष बैनर हटा दिया गया।");
+            });
+
+            on("input-bottom-banner", "change", async function (e) {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                try {
+                    setSystemStatus("सिस्टम स्थिति: अंतिम बैनर लोड हो रहा है...");
+                    state.bottomBanner = await readAndCompressImage(file, 1280, 0.88);
+                    savePersistentSettings();
+                    invalidateExportCache();
+                    refreshUploadPreviews();
+                    showToast("✅ अंतिम बैनर अपलोड सफल!");
+                } finally {
+                    e.target.value = "";
+                    setSystemStatus("सिस्टम स्थिति: सक्रिय • सभी बटन और अपलोड तैयार");
+                }
+            });
+
+            on("btn-remove-bottom-banner", "click", function () {
+                state.bottomBanner = "";
+                savePersistentSettings();
+                invalidateExportCache();
+                refreshUploadPreviews();
+                showToast("अंतिम बैनर हटा दिया गया।");
+            });
+
+            on("input-main-photo", "change", async function (e) {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                try {
+                    setSystemStatus("सिस्टम स्थिति: मुख्य चित्र लोड हो रहा है...");
+                    state.mainPhoto = await readAndCompressImage(file, 900, 0.88);
+                    state.photoZoom = 100; state.photoX = 0; state.photoY = 0;
+                    if ($("range-photo-zoom")) $("range-photo-zoom").value = 100;
+                    if ($("range-photo-x")) $("range-photo-x").value = 0;
+                    if ($("range-photo-y")) $("range-photo-y").value = 0;
+                    if ($("label-photo-zoom")) $("label-photo-zoom").textContent = "१००%";
+                    if ($("label-photo-x")) $("label-photo-x").textContent = "०";
+                    if ($("label-photo-y")) $("label-photo-y").textContent = "०";
+                    invalidateExportCache();
+                    refreshUploadPreviews();
+                    showToast("✅ मुख्य चित्र अपलोड सफल!");
+                } finally {
+                    e.target.value = "";
+                    setSystemStatus("सिस्टम स्थिति: सक्रिय • सभी बटन और अपलोड तैयार");
+                }
+            });
+
+            on("btn-remove-main-photo", "click", function () {
+                state.mainPhoto = "";
+                invalidateExportCache();
+                refreshUploadPreviews();
+                showToast("मुख्य चित्र हटा दिया गया।");
+            });
+
+            on("range-photo-zoom", "input", function (e) {
+                state.photoZoom = Number(e.target.value || 100);
+                if ($("label-photo-zoom")) $("label-photo-zoom").textContent = toDev(state.photoZoom) + "%";
+                updatePassportLiveTransform();
+                invalidateExportCache();
+            });
+            on("range-photo-x", "input", function (e) {
+                state.photoX = Number(e.target.value || 0);
+                if ($("label-photo-x")) $("label-photo-x").textContent = toDev(state.photoX);
+                updatePassportLiveTransform();
+                invalidateExportCache();
+            });
+            on("range-photo-y", "input", function (e) {
+                state.photoY = Number(e.target.value || 0);
+                if ($("label-photo-y")) $("label-photo-y").textContent = toDev(state.photoY);
+                updatePassportLiveTransform();
+                invalidateExportCache();
+            });
+            on("btn-reset-photo-adjust", "click", function () {
+                state.photoZoom = 100; state.photoX = 0; state.photoY = 0;
+                if ($("range-photo-zoom")) $("range-photo-zoom").value = 100;
+                if ($("range-photo-x")) $("range-photo-x").value = 0;
+                if ($("range-photo-y")) $("range-photo-y").value = 0;
+                if ($("label-photo-zoom")) $("label-photo-zoom").textContent = "१००%";
+                if ($("label-photo-x")) $("label-photo-x").textContent = "०";
+                if ($("label-photo-y")) $("label-photo-y").textContent = "०";
+                updatePassportLiveTransform();
+                invalidateExportCache();
+                showToast("चित्र समायोजन रीसेट हो गया।");
+            });
+
+            /* टेक्स्ट इनपुट सिंक */
+            on("input-title", "input", function (e) { state.title = e.target.value; invalidateExportCache(); });
+            on("input-mantra", "input", function (e) { state.mantra = e.target.value; invalidateExportCache(); });
+            on("input-date", "input", function (e) { state.date = e.target.value; invalidateExportCache(); });
+            on("input-caption", "input", function (e) { state.caption = e.target.value; invalidateExportCache(); });
+            on("input-author-name", "input", function (e) { state.authorName = e.target.value; invalidateExportCache(); });
+
+            /* संपर्क कार्ड नियंत्रण */
+            on("chk-show-contact", "change", function (e) {
+                state.contact.show = e.target.checked;
+                savePersistentSettings();
+                invalidateExportCache();
+            });
+            const cFields = [
+                ["contact-title-font", "titleFont", "change"],
+                ["contact-org", "org", "input"],
+                ["contact-address", "address", "input"],
+                ["contact-c1-role", "c1Role", "input"],
+                ["contact-c1-name", "c1Name", "input"],
+                ["contact-c1-phone", "c1Phone", "input"],
+                ["contact-c2-role", "c2Role", "input"],
+                ["contact-c2-name", "c2Name", "input"],
+                ["contact-c2-phone", "c2Phone", "input"],
+                ["contact-services", "services", "input"]
+            ];
+            cFields.forEach(function (f) {
+                on(f[0], f[2], function (e) {
+                    state.contact[f[1]] = e.target.value;
+                    savePersistentSettings();
+                    invalidateExportCache();
+                    updateMiniContactPreview();
+                });
+            });
+            on("btn-reset-contact", "click", function () {
+                state.contact = Object.assign({}, DEFAULTS.contact);
+                savePersistentSettings();
+                invalidateExportCache();
+                syncFormFromState();
+                showToast("✅ डिफ़ॉल्ट विवरण भर दिया गया!");
+            });
+
+            /* मार्ग व मंदिर जोड़ने के बटन */
+            on("btn-add-stop", "click", function () {
+                state.stops.push("");
+                invalidateExportCache();
+                renderRouteStops();
+            });
+            on("btn-add-place", "click", function () {
+                state.places.push({ name: "", importance: "" });
+                invalidateExportCache();
+                renderPlaces();
+            });
+            on("btn-auto-fill-all", "click", autoFillAllPlaces);
+
+            /* फ़ॉर्म मुख्य क्रिया बटन */
+            on("btn-save-post", "click", saveCurrentPost);
+            on("btn-poster-save-day", "click", saveCurrentPost);
+            on("btn-goto-poster", "click", function () { switchTab("poster"); });
+            on("btn-new-day", "click", function () {
+                savePersistentSettings();
+                state = createFreshDayState();
+                invalidateExportCache();
+                syncFormFromState();
+                showToast("📄 नया दिन प्रारंभ! दोनों बैनर और संपर्क कार्ड सुरक्षित हैं।");
+            });
+
+            /* पोस्टर थीम, अक्षर आकार एवं प्रारूप */
+            document.querySelectorAll(".theme-btn").forEach(function (b) {
+                b.addEventListener("click", function () {
+                    try {
+                        state.theme = b.getAttribute("data-theme");
+                        savePersistentSettings();
+                        updateOptionButtons();
+                        updateMiniContactPreview();
+                        invalidateExportCache();
+                        renderPosterAndCache();
+                    } catch (err) { showToast("त्रुटि: " + err.message, true); }
+                });
+            });
+            document.querySelectorAll(".layout-btn").forEach(function (b) {
+                b.addEventListener("click", function () {
+                    try {
+                        state.layoutMode = b.getAttribute("data-layout");
+                        savePersistentSettings();
+                        updateOptionButtons();
+                        invalidateExportCache();
+                        renderPosterAndCache();
+                    } catch (err) { showToast("त्रुटि: " + err.message, true); }
+                });
+            });
+            document.querySelectorAll(".font-size-btn").forEach(function (b) {
+                b.addEventListener("click", function () {
+                    try {
+                        state.fontSize = b.getAttribute("data-fontsize");
+                        savePersistentSettings();
+                        updateOptionButtons();
+                        invalidateExportCache();
+                        renderPosterAndCache();
+                    } catch (err) { showToast("त्रुटि: " + err.message, true); }
+                });
+            });
+            on("chk-bold-text", "change", function (e) {
+                state.boldText = e.target.checked;
+                savePersistentSettings();
+                invalidateExportCache();
+                renderPosterAndCache();
+            });
+            on("chk-hd-png", "change", function (e) {
+                state.hdPng = e.target.checked;
+                savePersistentSettings();
+                invalidateExportCache();
+                renderPosterAndCache();
+            });
+            on("btn-refresh-poster", "click", function () {
+                invalidateExportCache();
+                return renderPosterAndCache();
+            });
+
+            /* सभी डाउनलोड बटन */
+            on("btn-download-png", "click", async function () {
+                setDownloadStatus("⏳ पीएनजी फ़ाइल तैयार हो रही है...", "warn");
+                if (!cachedPngUrl) await renderPosterAndCache();
+                const fname = "tirth_yatra_" + dateStamp() + ".png";
+                triggerDirectDownload(cachedPngUrl, fname);
+                showFallbackCard(cachedPngUrl, fname, "पीएनजी तैयार है (" + formatBytesHindi(cachedPngBlob.size) + ")", false);
+                setDownloadStatus("✅ पीएनजी डाउनलोड प्रारंभ (Downloads/गैलरी में सहेजी गई)", "ok");
+                showToast("✅ पीएनजी डाउनलोड प्रारंभ!");
+            });
+
+            on("btn-download-judwa", "click", async function () {
+                setDownloadStatus("⏳ जुड़वाँ पृष्ठ पीएनजी तैयार हो रही है...", "warn");
+                await ensureJudwaCached();
+                const fname = "tirth_yatra_" + dateStamp() + "_judwa_prishth.png";
+                triggerDirectDownload(cachedJudwaUrl, fname);
+                showFallbackCard(cachedJudwaUrl, fname, "जुड़वाँ पृष्ठ पीएनजी तैयार है (" + formatBytesHindi(cachedJudwaBlob.size) + ")", false);
+                setDownloadStatus("✅ जुड़वाँ पृष्ठ डाउनलोड प्रारंभ (Downloads/गैलरी में)", "ok");
+                showToast("✅ जुड़वाँ पृष्ठ डाउनलोड प्रारंभ!");
+            });
+
+            on("btn-download-split", "click", async function () {
+                setDownloadStatus("⏳ अलग-अलग पृष्ठ तैयार हो रहे हैं...", "warn");
+                await ensureFontsWithTimeout((state.contact && state.contact.titleFont) || "Yatra One");
+                const imgs = await loadAllStateImages();
+                const pages = buildLogicalPages(state, imgs);
+                const wrap = $("split-pages-links"), card = $("split-pages-card");
+                if (wrap) wrap.innerHTML = "";
+                for (let i = 0; i < pages.length; i++) {
+                    const blob = await canvasToPngBlob(pages[i]);
+                    const url = URL.createObjectURL(blob);
+                    scheduleRevoke(url, 120000);
+                    const fname = "tirth_yatra_" + dateStamp() + "_पृष्ठ_" + (i + 1) + ".png";
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = fname;
+                    a.className = "btn btn-primary btn-full";
+                    a.textContent = "⬇️ पृष्ठ " + toDev(i + 1) + " डाउनलोड करें (" + formatBytesHindi(blob.size) + ")";
+                    if (wrap) wrap.appendChild(a);
+                }
+                if (card) card.classList.remove("hidden");
+                setDownloadStatus("✅ " + toDev(pages.length) + " अलग-अलग पृष्ठ तैयार हैं।", "ok");
+            });
+
+            on("btn-download-pdf", "click", async function () {
+                setDownloadStatus("⏳ एकल पीडीएफ फ़ाइल तैयार हो रही है...", "warn");
+                await ensureFontsWithTimeout((state.contact && state.contact.titleFont) || "Yatra One");
+                const imgs = await loadAllStateImages();
+                const pages = buildLogicalPages(state, imgs);
+                const pdfBlob = createOfflinePdfBlob(pages);
+                if (cachedPdfUrl) scheduleRevoke(cachedPdfUrl, 90000);
+                cachedPdfBlob = pdfBlob;
+                cachedPdfUrl = URL.createObjectURL(pdfBlob);
+                const fname = "tirth_yatra_" + dateStamp() + ".pdf";
+                triggerDirectDownload(cachedPdfUrl, fname);
+                showFallbackCard(cachedPdfUrl, fname, "एकल पीडीएफ तैयार है (" + formatBytesHindi(pdfBlob.size) + ")", true);
+                setDownloadStatus("✅ एकल पीडीएफ डाउनलोड प्रारंभ (" + formatBytesHindi(pdfBlob.size) + ")", "ok");
+                showToast("✅ पीडीएफ डाउनलोड प्रारंभ!");
+            });
+
+            on("btn-open-fullscreen", "click", function () { return openFullscreenModal("mobile"); });
+            on("btn-modal-mobile", "click", function () { return openFullscreenModal("mobile"); });
+            on("btn-modal-judwa", "click", function () { return openFullscreenModal("judwa"); });
+            on("btn-close-fullscreen", "click", function () { $("fullscreen-modal").classList.add("hidden"); });
+            on("btn-close-split-card", "click", function () { $("split-pages-card").classList.add("hidden"); });
+            on("btn-close-direct-card", "click", function () { $("direct-download-card").classList.add("hidden"); });
+
+            /* बैकअप निर्यात एवं पुनर्स्थापना */
+            on("btn-export-backup", "click", async function () {
+                const list = await dbGetAllEntries();
+                const payload = { version: 3, exportedAt: new Date().toISOString(), settings: persistentSettings, entries: list };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                scheduleRevoke(url, 90000);
+                triggerDirectDownload(url, "tirth_yatra_backup_" + dateStamp() + ".json");
+                showToast("✅ संपूर्ण बैकअप फ़ाइल डाउनलोड हो गई!");
+            });
+
+            on("input-import-backup", "change", function (e) {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const r = new FileReader();
+                r.onload = async function (ev) {
+                    try {
+                        const data = JSON.parse(ev.target.result);
+                        if (data.settings) {
+                            persistentSettings = Object.assign({}, persistentSettings, data.settings);
+                            try { localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(persistentSettings)); } catch (ex) {}
+                        }
+                        if (Array.isArray(data.entries)) {
+                            for (let i = 0; i < data.entries.length; i++) {
+                                if (data.entries[i] && data.entries[i].id) await dbPutEntry(data.entries[i]);
+                            }
+                        }
+                        await renderArchiveList();
+                        showToast("✅ बैकअप सफलतापूर्वक वापस आ गया!");
+                    } catch (err) {
+                        showToast("❌ बैकअप फ़ाइल अमान्य है।", true);
+                    } finally {
+                        e.target.value = "";
+                    }
+                };
+                r.onerror = function () {
+                    e.target.value = "";
+                    showToast("❌ बैकअप फ़ाइल नहीं पढ़ी जा सकी।", true);
+                };
+                r.readAsText(file);
+            });
+
+            /* डायनामिक तत्वों हेतु document इवेंट डेलिगेशन */
+            document.addEventListener("input", function (e) {
+                try {
+                    const t = e.target;
+                    if (!t) return;
+                    if (t.classList.contains("stop-input")) {
+                        const i = Number(t.getAttribute("data-stop-idx"));
+                        if (!isNaN(i)) { state.stops[i] = t.value; invalidateExportCache(); }
+                    } else if (t.classList.contains("place-name-input")) {
+                        const i = Number(t.getAttribute("data-place-idx"));
+                        if (!isNaN(i) && state.places[i]) { state.places[i].name = t.value; invalidateExportCache(); }
+                    } else if (t.classList.contains("place-imp-input")) {
+                        const i = Number(t.getAttribute("data-place-idx"));
+                        if (!isNaN(i) && state.places[i]) { state.places[i].importance = t.value; invalidateExportCache(); }
+                    }
+                } catch (err) {}
+            });
+
+            document.addEventListener("click", function (e) {
+                try {
+                    const btn = e.target && e.target.closest ? e.target.closest("[data-action]") : null;
+                    if (!btn) return;
+                    const act = btn.getAttribute("data-action");
+                    const idx = Number(btn.getAttribute("data-idx"));
+                    const id = btn.getAttribute("data-id");
+
+                    if (act === "stop-up" && idx > 0) {
+                        const tmp = state.stops[idx - 1]; state.stops[idx - 1] = state.stops[idx]; state.stops[idx] = tmp;
+                        invalidateExportCache(); renderRouteStops();
+                    } else if (act === "stop-down" && idx < state.stops.length - 1) {
+                        const tmp = state.stops[idx + 1]; state.stops[idx + 1] = state.stops[idx]; state.stops[idx] = tmp;
+                        invalidateExportCache(); renderRouteStops();
+                    } else if (act === "stop-del") {
+                        if (state.stops.length > 1) state.stops.splice(idx, 1);
+                        else state.stops[0] = "";
+                        invalidateExportCache(); renderRouteStops();
+                    } else if (act === "place-up" && idx > 0) {
+                        const tmp = state.places[idx - 1]; state.places[idx - 1] = state.places[idx]; state.places[idx] = tmp;
+                        invalidateExportCache(); renderPlaces();
+                    } else if (act === "place-down" && idx < state.places.length - 1) {
+                        const tmp = state.places[idx + 1]; state.places[idx + 1] = state.places[idx]; state.places[idx] = tmp;
+                        invalidateExportCache(); renderPlaces();
+                    } else if (act === "place-del") {
+                        if (state.places.length > 1) state.places.splice(idx, 1);
+                        else state.places[0] = { name: "", importance: "" };
+                        invalidateExportCache(); renderPlaces();
+                    } else if (act === "place-ai") {
+                        autoFillSinglePlace(idx, btn);
+                    } else if (act === "archive-open" || act === "archive-poster") {
+                        const found = memoryArchive.find(function (x) { return x.id === id; });
+                        if (found) {
+                            state = JSON.parse(JSON.stringify(found));
+                            invalidateExportCache();
+                            syncFormFromState();
+                            switchTab(act === "archive-poster" ? "poster" : "form");
+                            showToast("पोस्ट लोड हो गई।");
+                        }
+                    } else if (act === "archive-del") {
+                        dbDeleteEntry(id).then(function () {
+                            renderArchiveList();
+                            showToast("पोस्ट हटा दी गई।");
+                        });
+                    }
+                } catch (err) {
+                    showToast("त्रुटि: " + err.message, true);
+                }
+            });
+        }
+
+        /* =========================================================
+           ११. प्रारंभ (तुरंत बटन सक्रिय, फिर स्टोरेज लोड)
+           ========================================================= */
+        function bootApp() {
+            try {
+                syncFormFromState();
+                bindAllEvents();
+                setSystemStatus("सिस्टम स्थिति: सक्रिय • सभी बटन और अपलोड तैयार");
+
+                initStorage().then(function () {
+                    state = createFreshDayState();
+                    syncFormFromState();
+                    return dbGetAllEntries();
+                }).then(function (all) {
+                    if ($("archive-count")) $("archive-count").textContent = toDev(all.length);
+                }).catch(function () {});
+            } catch (err) {
+                showToast("प्रारंभिक त्रुटि: " + err.message, true);
+            }
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", bootApp);
+        } else {
+            bootApp();
+        }
+    })();
+    </script>
+</body>
+</html>
